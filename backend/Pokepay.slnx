@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Pokepay.Api/Pokepay.Api.csproj" />
+  <Project Path="Pokepay.Tests/Pokepay.Tests.csproj" />
+</Solution>
