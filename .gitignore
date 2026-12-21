@@ -19,6 +19,7 @@ lerna-debug.log*
 *.sln
 *.sw?
 Thumbs.db
+.vscode/settings.json
 
 # Secrets
 appsettings.Development.json
