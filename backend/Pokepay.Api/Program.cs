@@ -1,5 +1,18 @@
 var builder = WebApplication.CreateBuilder(args);
 
+var allowedOrigins = builder.Configuration
+    .GetSection("AllowedOrigins")
+    .Get<string[]>() ?? throw new InvalidOperationException("Please configure allowed origins");
+if (allowedOrigins.Length == 0)
+{
+    throw new InvalidOperationException("Allowed origins need to have at least one origin");
+}
+
+builder.Services.AddCors(opts => opts.AddDefaultPolicy(policy =>
+{
+    policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod();
+}));
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -15,6 +28,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors();
 
 app.UseAuthorization();
 
