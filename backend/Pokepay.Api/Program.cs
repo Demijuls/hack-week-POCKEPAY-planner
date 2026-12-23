@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using Pokepay.Api.Context;
+using Pokepay.Api.Seeder;
+using Pokepay.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 var allowedOrigins = builder.Configuration
@@ -18,9 +23,17 @@ builder.Services.AddCors(opts => opts.AddDefaultPolicy(policy =>
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddScoped<IBudgetService, BudgetService>();
+// builder.Services.AddDbContext<BudgetContext>(opts => opts.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddDbContext<BudgetContext>(opts => opts.UseInMemoryDatabase("Wist"));
 
 var app = builder.Build();
 
+
+using (var scope = app.Services.CreateScope())
+{
+    BudgetSeeder.AddBudget(scope.ServiceProvider.GetRequiredService<BudgetContext>());
+}
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
