@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Pokepay.Api.Context;
 using Pokepay.Api.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Pokepay.Api.Controllers;
 
@@ -8,19 +9,11 @@ namespace Pokepay.Api.Controllers;
 [Route("[controller]")]
 public class BudgetsController(BudgetContext db) : ControllerBase
 {
-
   [HttpGet]
-  public string Hello()
+  public async Task<ActionResult<List<Budget>>> GetAll()
   {
-    return "Hello";
+    await db.Budgets.ToListAsync();
+
+    return new List<Budget> { new Budget { Name = "eeee", BudgetId = "hekasjdkf" } };
   }
-
-  // [HttpGet]
-  // public async Task<ActionResult<List<Budget>>> GetAll()
-  // {
-  //   await db.Budgets.ToListAsync();
-  //   return Ok();
-
-  // }
-
 }
