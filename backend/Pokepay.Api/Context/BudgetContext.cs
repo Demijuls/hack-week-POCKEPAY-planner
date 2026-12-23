@@ -7,5 +7,4 @@ namespace Pokepay.Api.Context;
 public class BudgetContext(DbContextOptions<BudgetContext> options) : DbContext(options)
 {
   public DbSet<Budget> Budgets => Set<Budget>();
-
 }
