@@ -19,6 +19,7 @@ lerna-debug.log*
 *.sln
 *.sw?
 Thumbs.db
+.vscode/settings.json
 
 # Secrets
 appsettings.Development.json
@@ -26,6 +27,8 @@ appsettings.*.local.json
 secrets.json
 *.pfx
 *.key
+.env
+*.env.*
 
 # Node, React, Vite
 node_modules/
@@ -60,3 +63,4 @@ publish/
 *.sqlite3
 *.mdf
 *.ldf
+

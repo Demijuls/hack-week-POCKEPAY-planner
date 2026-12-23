@@ -1,13 +1,39 @@
+using Microsoft.EntityFrameworkCore;
+using Pokepay.Api.Context;
+using Pokepay.Api.Seeder;
+using Pokepay.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
+
+var allowedOrigins = builder.Configuration
+    .GetSection("AllowedOrigins")
+    .Get<string[]>() ?? throw new InvalidOperationException("Please configure allowed origins");
+if (allowedOrigins.Length == 0)
+{
+    throw new InvalidOperationException("Allowed origins need to have at least one origin");
+}
+
+builder.Services.AddCors(opts => opts.AddDefaultPolicy(policy =>
+{
+    policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod();
+}));
 
 // Add services to the container.
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddScoped<IBudgetService, BudgetService>();
+// builder.Services.AddDbContext<BudgetContext>(opts => opts.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddDbContext<BudgetContext>(opts => opts.UseInMemoryDatabase("Wist"));
 
 var app = builder.Build();
 
+
+using (var scope = app.Services.CreateScope())
+{
+    BudgetSeeder.AddBudget(scope.ServiceProvider.GetRequiredService<BudgetContext>());
+}
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -15,6 +41,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors();
 
 app.UseAuthorization();
 

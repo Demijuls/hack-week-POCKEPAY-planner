@@ -5,12 +5,14 @@ import {
   SignUpButton,
   UserButton,
 } from "@clerk/react";
+import { Dashboard } from "./pages/Dashboard";
 
 function App() {
   return (
     <>
       <header>
         <Show when="signed-out">
+          <Dashboard />
           <SignInButton />
           <SignUpButton />
         </Show>
