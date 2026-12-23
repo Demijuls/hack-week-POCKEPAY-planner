@@ -14,6 +14,6 @@ public class Budget
   // public List<Member> Members { get; set; } = [];
 
   public DateTimeOffset CreatedAt { get; set; } = new DateTimeOffset(DateTime.Now);
-  public DateTimeOffset UpdatedAt { get; set; } = new DateTimeOffset(DateTime.Now);
-  public DateTimeOffset DeletedAt { get; set; } = new DateTimeOffset(DateTime.Now);
+  public DateTimeOffset UpdatedAt { get; set; }
+  public DateTimeOffset DeletedAt { get; set; }
 }
