@@ -1,10 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getBudgets } from "../adapters/api";
-
-export type Budget = {
-  budgetId: string;
-  name: string;
-};
+import type { Budget } from "../types/types";
 
 export const Dashboard = () => {
   const {

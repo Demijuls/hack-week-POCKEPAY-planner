@@ -1,4 +1,4 @@
-import type { Budget } from "../pages/Dashboard";
+import type { Budget } from "../types/types";
 
 export const baseUrl = import.meta.env.VITE_API_URL;
 
