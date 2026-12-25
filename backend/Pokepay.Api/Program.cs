@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualBasic;
 using Pokepay.Api.Context;
 using Pokepay.Api.Seeder;
 using Pokepay.Api.Services;
@@ -26,6 +28,20 @@ builder.Services.AddOpenApi();
 builder.Services.AddScoped<IBudgetService, BudgetService>();
 // builder.Services.AddDbContext<BudgetContext>(opts => opts.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddDbContext<BudgetContext>(opts => opts.UseInMemoryDatabase("Wist"));
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(jwtOpts =>
+{
+    jwtOpts.Authority = builder.Configuration["Clerk:Authority"];
+    jwtOpts.TokenValidationParameters.ValidateAudience = false;
+    jwtOpts.MapInboundClaims = false;
+});
+builder.Services.AddAuthorization(opts =>
+{
+    opts.AddPolicy(
+        "from-app",
+        policy => policy.RequireClaim("azp", builder.Configuration["Clerk:AuthorizedParty"]!)
+    );
+});
+
 
 var app = builder.Build();
 
@@ -44,6 +60,8 @@ app.UseHttpsRedirection();
 
 app.UseCors();
 
+
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

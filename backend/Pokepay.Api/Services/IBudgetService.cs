@@ -5,5 +5,5 @@ namespace Pokepay.Api.Services;
 
 public interface IBudgetService
 {
-  Task<List<Budget>> GetAllAsync();
+  Task<List<Budget>> GetAllAsync(string userId);
 }
