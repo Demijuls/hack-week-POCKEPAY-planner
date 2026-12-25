@@ -1,17 +1,16 @@
-import { useQuery } from "@tanstack/react-query";
-import { getBudgets } from "../adapters/api";
-import type { Budget } from "../types/types";
+import { useBudgets } from "../hooks/useBudgets";
 
 export const Dashboard = () => {
-  const {
-    data: budgets,
-    isPending,
-    isError,
-    error,
-  } = useQuery<Budget[]>({
-    queryKey: ["budgets"],
-    queryFn: getBudgets,
-  });
+  const { data: budgets, isPending, isError, error } = useBudgets();
+
+  /* useQuery<Budget[]>({
+    queryKey: ["budgets", userId],
+    queryFn: async () => {
+      const token = await getToken();
+      if (!token) throw new Error("Not signed in");
+      return getBudgets(token);
+    },
+  }); */
 
   if (isPending) return <div>Loading...</div>;
   if (isError) return <div>Error: {error.message}</div>;

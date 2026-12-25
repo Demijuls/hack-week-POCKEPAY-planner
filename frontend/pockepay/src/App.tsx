@@ -12,7 +12,6 @@ function App() {
     <>
       <header>
         <Show when="signed-out">
-          <Dashboard />
           <SignInButton />
           <SignUpButton />
         </Show>
@@ -21,6 +20,11 @@ function App() {
           <SignOutButton />
         </Show>
       </header>
+      <div>
+        <Show when="signed-in">
+          <Dashboard />
+        </Show>
+      </div>
     </>
   );
 }
