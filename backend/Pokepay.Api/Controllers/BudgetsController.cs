@@ -43,4 +43,17 @@ public class BudgetsController(IBudgetService budgetService) : ControllerBase
     new { budgetId = budget.BudgetId },
     budget);
   }
+
+  [HttpDelete("{budgetId}")]
+  public async Task<ActionResult> DeleteBudget(string budgetId)
+  {
+    var userId = User.FindFirst("sub")?.Value;
+    if (userId is null) return Unauthorized("Unauthorized request");
+
+    var deletedBudget = await budgetService.DeleteBudget(budgetId, userId);
+
+    if (!deletedBudget) return NotFound();
+
+    return NoContent();
+  }
 }
