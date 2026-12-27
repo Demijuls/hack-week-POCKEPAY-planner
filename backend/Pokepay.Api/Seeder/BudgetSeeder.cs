@@ -15,7 +15,8 @@ public static class BudgetSeeder
     db.Budgets.AddRange(new Budget
     {
       BudgetId = "budget_1",
-      Name = "test"
+      Name = "test",
+      OwnerId = "hola"
     });
 
     db.SaveChanges();
