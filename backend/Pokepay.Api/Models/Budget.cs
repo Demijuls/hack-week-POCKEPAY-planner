@@ -6,10 +6,10 @@ public class Budget
   public required string Name { get; set; }
   public string? Description { get; set; }
 
-  // public string OwnerId { get; set; }
+  public string OwnerId { get; set; }
   // public User Owner { get; set; }
 
-  public decimal PlannedAmount { get; set; }
+  public decimal? PlannedAmount { get; set; }
   // public List<Expense> Expenses { get; set; } = [];
   // public List<Member> Members { get; set; } = [];
 

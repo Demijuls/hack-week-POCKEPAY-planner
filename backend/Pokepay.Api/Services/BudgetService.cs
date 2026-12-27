@@ -1,6 +1,8 @@
-using System;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Pokepay.Api.Context;
+using Pokepay.Api.Dtos;
+using Pokepay.Api.Mappers;
 using Pokepay.Api.Models;
 
 namespace Pokepay.Api.Services;
@@ -8,9 +10,33 @@ namespace Pokepay.Api.Services;
 public class BudgetService(BudgetContext db) : IBudgetService
 {
 
-  public Task<List<Budget>> GetAllAsync(string userId)
+  public async Task<List<BudgetResponse>> GetAllAsync(string userId)
   {
-    return db.Budgets.AsNoTracking().ToListAsync();
+    var budgets = await db.Budgets.AsNoTracking().ToListAsync();
+    return budgets.Select(b => b.ToResponse()).ToList();
   }
 
+  public async Task<BudgetResponse?> GetOneById(string budgetId)
+  {
+    var budget = await db.Budgets.FindAsync(budgetId);
+
+    return budget.ToResponse();
+  }
+
+  public async Task<BudgetResponse> CreateBudget(string userId, CreateBudgetRequest request)
+  {
+    var newBudget = new Budget
+    {
+      BudgetId = Guid.NewGuid().ToString(),
+      Name = request.Name,
+      Description = request.Description,
+      PlannedAmount = request.PlannedAmount,
+      OwnerId = userId,
+    };
+
+    db.Budgets.Add(newBudget);
+    await db.SaveChangesAsync();
+
+    return newBudget.ToResponse();
+  }
 }
