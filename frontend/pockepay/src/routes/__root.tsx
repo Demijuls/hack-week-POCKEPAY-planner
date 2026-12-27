@@ -1,3 +1,5 @@
+import * as React from "react";
+import { Outlet, createRootRoute } from "@tanstack/react-router";
 import {
   Show,
   SignInButton,
@@ -5,11 +7,14 @@ import {
   SignUpButton,
   UserButton,
 } from "@clerk/react";
-import { Dashboard } from "./pages/Dashboard";
 
-function App() {
+export const Route = createRootRoute({
+  component: RootComponent,
+});
+
+function RootComponent() {
   return (
-    <>
+    <React.Fragment>
       <header>
         <Show when="signed-out">
           <SignInButton />
@@ -20,13 +25,7 @@ function App() {
           <SignOutButton />
         </Show>
       </header>
-      <div>
-        <Show when="signed-in">
-          <Dashboard />
-        </Show>
-      </div>
-    </>
+      <Outlet />
+    </React.Fragment>
   );
 }
-
-export default App;
