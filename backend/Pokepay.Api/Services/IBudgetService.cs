@@ -7,9 +7,9 @@ namespace Pokepay.Api.Services;
 
 public interface IBudgetService
 {
-  Task<List<BudgetResponse>> GetAllAsync(string userId);
+  Task<List<BudgetResponse>> GetAllAsync(string clerkId);
 
-  Task<BudgetResponse> GetOneById(string budgetId);
+  Task<BudgetResponse?> GetOneById(string clerkId, Guid budgetId);
 
-  Task<BudgetResponse> CreateBudget(string userId, CreateBudgetRequest request);
+  Task<BudgetResponse> CreateBudget(string clerkId, CreateBudgetRequest request);
 }
