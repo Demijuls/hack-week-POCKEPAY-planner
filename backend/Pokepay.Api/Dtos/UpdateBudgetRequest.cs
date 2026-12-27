@@ -1,11 +1,13 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Pokepay.Api.Models;
+namespace Pokepay.Api.Dtos;
 
-public class CreateBudgetRequest()
+public class UpdateBudgetRequest()
 {
   [Required]
-  public required string Name { get; set; }
+  public string Name { get; set; }
   public string? Description { get; set; }
   public decimal? PlannedAmount { get; set; }
+
+  // TODO Copy the rest from Create
 }

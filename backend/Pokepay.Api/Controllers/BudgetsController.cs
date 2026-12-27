@@ -43,4 +43,15 @@ public class BudgetsController(IBudgetService budgetService) : ControllerBase
     new { budgetId = budget.BudgetId },
     budget);
   }
+
+  [HttpPut("{budgetId}")]
+  public async Task<ActionResult<BudgetResponse>> UpdateBudget(string budgetId, UpdateBudgetRequest request)
+  {
+    var userId = User.FindFirst("sub")?.Value;
+    if (userId is null) return Unauthorized("Unauthorized request");
+
+    var updatedBudget = await budgetService.UpdateBudget(budgetId, request, userId);
+
+    return updatedBudget is null ? NotFound("Couldn't find budget") : Ok(updatedBudget);
+  }
 }

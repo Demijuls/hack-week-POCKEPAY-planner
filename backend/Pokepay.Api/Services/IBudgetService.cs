@@ -12,4 +12,5 @@ public interface IBudgetService
   Task<BudgetResponse> GetOneById(string budgetId);
 
   Task<BudgetResponse> CreateBudget(string userId, CreateBudgetRequest request);
+  Task<BudgetResponse?> UpdateBudget(string budgetId, UpdateBudgetRequest request, string ownerId);
 }
