@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Pokepay.Api.Context;
@@ -38,5 +39,24 @@ public class BudgetService(BudgetContext db) : IBudgetService
     await db.SaveChangesAsync();
 
     return newBudget.ToResponse();
+  }
+
+  public async Task<BudgetResponse?> UpdateBudget(string budgetId, UpdateBudgetRequest request, string ownerId)
+  {
+    var budget = await db.Budgets.FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.OwnerId == ownerId);
+
+    if (budget == null) return null;
+
+    if (!string.IsNullOrWhiteSpace(request.Name))
+    {
+      budget.Name = request.Name;
+    }
+    if (!string.IsNullOrWhiteSpace(request.Description))
+    { budget.Description = request.Description; }
+    if (request.PlannedAmount is { } amount && !decimal.IsNegative(amount)) { budget.PlannedAmount = amount; }
+
+    await db.SaveChangesAsync();
+
+    return budget.ToResponse();
   }
 }
