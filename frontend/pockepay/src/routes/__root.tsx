@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Outlet, createRootRoute } from "@tanstack/react-router";
+import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
 import {
   Show,
   SignInButton,
@@ -23,6 +23,10 @@ function RootComponent() {
         <Show when="signed-in">
           <UserButton />
           <SignOutButton />
+          <Link to="/">Home</Link>
+          <Link to="/budgets">Budgets</Link>
+          <Link to="/user">User</Link>
+          <Link to="/friends">Friends</Link>
         </Show>
       </header>
       <Outlet />
