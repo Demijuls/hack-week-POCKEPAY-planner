@@ -1,12 +1,11 @@
-// namespace Pokepay.Api.Models;
+namespace Pokepay.Api.Models;
 
-// public class ExpenseShare
-// {
-//   public string ExpenseId { get; set; }
-//   public Expense Expense { get; set; }
-//   public string UserId { get; set; }
-//   public User User { get; set; }
-
-//   public decimal PaidAmount { get; set; }
-//   public decimal OwedAmount { get; set; }
-// }
+public class ExpenseShare
+{
+  // public Guid ExpenseId { get; set; }
+  // public Expense Expense { get; set; } = null!;
+  // public required string UserId { get; set; }
+  // ublic User User { get; set; } = null!;
+  // public decimal? PaidAmount { get; set; }
+  // public decimal? OwedAmount { get; set; }
+}

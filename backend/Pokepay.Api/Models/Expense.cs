@@ -1,16 +1,18 @@
-// namespace Pokepay.Api.Models;
+using System.Globalization;
 
-// public class Expense
-// {
-//   public string ExpenseId { get; set; }
-//   public decimal Amount { get; set; }
-//   public string BudgetId { get; set; }
-//   public Budget Budget { get; set; }
-//   public string Currency { get; set; }
-//   public bool IsPayment { get; set; }
-//   // public List<ExpenseShare> Shares { get; set; }
-//   // public string PaidByUserId { get; set; }
-//   // public User PaidBy { get; set; }
-//   public DateTimeOffset CreatedAt { get; set; } = new DateTimeOffset(DateTime.Now);
-// }
+namespace Pokepay.Api.Models;
+
+public class Expense
+{
+  public Guid ExpenseId { get; set; }
+  // public Guid BudgetId { get; set; }
+  // public Budget Budget { get; set; } = null!;
+  // public required string Name { get; set; }
+  // public decimal Amount { get; set; }
+  // public required string Currency { get; set; }
+  // public bool IsPayment { get; set; }
+  // public List<ExpenseShare> Shares { get; set; } = [];
+  // public DateOnly PaidOn { get; set; } = new DateOnly();
+  // public DateTimeOffset CreatedAt { get; set; } = new DateTimeOffset(DateTime.UtcNow);
+}
 

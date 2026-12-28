@@ -14,31 +14,33 @@ public class BudgetsController(IBudgetService budgetService) : ControllerBase
   [HttpGet]
   public async Task<ActionResult<List<BudgetResponse>>> GetAll()
   {
-    var userId = User.FindFirst("sub")?.Value;
-    if (userId is null) return Unauthorized();
+    var clerkId = User.FindFirst("sub")?.Value;
+    if (clerkId is null) return Unauthorized();
 
-    return await budgetService.GetAllAsync(userId);
+    return await budgetService.GetAllAsync(clerkId);
   }
 
   [HttpGet("{budgetId}")]
-  public async Task<ActionResult<BudgetResponse>> GetById(string budgetId)
+  public async Task<ActionResult<BudgetResponse>> GetById(Guid budgetId)
   {
-    var userId = User.FindFirst("sub")?.Value;
-    if (userId is null) return NotFound("User doesn't exist");
+    var clerkId = User.FindFirst("sub")?.Value;
+    if (clerkId is null) return NotFound("User doesn't exist");
 
-    if (budgetId is null) return NotFound("This budget doesn't exist");
+    // TODO How is a null check supposed to be with Guid??
+    if (budgetId.ToString() is null) return NotFound("This budget doesn't exist");
 
-    return await budgetService.GetOneById(budgetId);
+    return await budgetService.GetOneById(
+      clerkId,
+      budgetId);
   }
 
   [HttpPost]
   public async Task<ActionResult<BudgetResponse>> AddBudget(CreateBudgetRequest request)
   {
-    var userId = User.FindFirst("sub")?.Value;
-    if (userId is null) return NotFound("User doesn't exist");
+    var clerkId = User.FindFirst("sub")?.Value;
+    if (clerkId is null) return NotFound("User doesn't exist");
 
-    var budget = await budgetService.CreateBudget(userId, request);
-    // Console.WriteLine("im running the create");
+    var budget = await budgetService.CreateBudget(clerkId, request);
     return CreatedAtAction(nameof(GetById),
     new { budgetId = budget.BudgetId },
     budget);
