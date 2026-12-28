@@ -1,7 +1,7 @@
 import { useAuth } from "@clerk/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createBudget, deleteBudget, updateBudget } from "../adapters/api";
-import type { CreateBudgetDTO } from "../types/types";
+import type { CreateBudgetDTO, UpdateBudgetRequest } from "../types/types";
 
 // based on "React Examples: Contacts Tanstack Router"
 // from TanStack Query docs
@@ -29,7 +29,13 @@ export const useBudgetMutations = () => {
   });
 
   const update = useMutation({
-    mutationFn: async ({ data, id }: { data: CreateBudgetDTO; id: string }) => {
+    mutationFn: async ({
+      data,
+      id,
+    }: {
+      data: UpdateBudgetRequest;
+      id: string;
+    }) => {
       return updateBudget({ token: await auth(), data, id });
     },
     onSuccess: () => refresh(),
@@ -39,7 +45,10 @@ export const useBudgetMutations = () => {
     mutationFn: async (id: string) => {
       return deleteBudget({ token: await auth(), id });
     },
-    onSuccess: () => refresh(),
+    onSuccess: (_data, id) => {
+      queryclient.removeQueries({ queryKey: ["budgets", userId, id] });
+      return refresh();
+    },
   });
   return { create, update, del };
 };
