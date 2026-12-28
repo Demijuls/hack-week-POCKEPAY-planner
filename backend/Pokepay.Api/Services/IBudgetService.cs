@@ -12,5 +12,6 @@ public interface IBudgetService
   Task<BudgetResponse?> GetOneById(string clerkId, Guid budgetId);
 
   Task<BudgetResponse> CreateBudget(string clerkId, CreateBudgetRequest request);
-  Task<BudgetResponse?> UpdateBudget(string budgetId, UpdateBudgetRequest request, string ownerId);
+  Task<BudgetResponse?> UpdateBudget(Guid budgetId, UpdateBudgetRequest request, string ownerId);
+  Task<bool> DeleteBudget(Guid budgetId, string ownerId);
 }

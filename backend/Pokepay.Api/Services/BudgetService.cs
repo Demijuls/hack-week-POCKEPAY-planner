@@ -44,7 +44,7 @@ public class BudgetService(BudgetContext db) : IBudgetService
     return newBudget.ToResponse();
   }
 
-  public async Task<BudgetResponse?> UpdateBudget(string budgetId, UpdateBudgetRequest request, string ownerId)
+  public async Task<BudgetResponse?> UpdateBudget(Guid budgetId, UpdateBudgetRequest request, string ownerId)
   {
     var budget = await db.Budgets.FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.OwnerId == ownerId);
 
@@ -62,4 +62,16 @@ public class BudgetService(BudgetContext db) : IBudgetService
 
     return budget.ToResponse();
   }
+
+  public async Task<bool> DeleteBudget(Guid budgetId, string ownerId)
+  {
+    var budget = await db.Budgets.FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.OwnerId == ownerId);
+    if (budget == null) return false; //TODO check proper return
+
+    db.Budgets.Remove(budget);
+    await db.SaveChangesAsync();
+
+    return true;
+  }
+
 }

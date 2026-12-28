@@ -47,7 +47,7 @@ public class BudgetsController(IBudgetService budgetService) : ControllerBase
   }
 
   [HttpPut("{budgetId}")]
-  public async Task<ActionResult<BudgetResponse>> UpdateBudget(string budgetId, UpdateBudgetRequest request)
+  public async Task<ActionResult<BudgetResponse>> UpdateBudget(Guid budgetId, UpdateBudgetRequest request)
   {
     var userId = User.FindFirst("sub")?.Value;
     if (userId is null) return Unauthorized("Unauthorized request");
@@ -55,5 +55,18 @@ public class BudgetsController(IBudgetService budgetService) : ControllerBase
     var updatedBudget = await budgetService.UpdateBudget(budgetId, request, userId);
 
     return updatedBudget is null ? NotFound("Couldn't find budget") : Ok(updatedBudget);
+  }
+
+  [HttpDelete("{budgetId}")]
+  public async Task<ActionResult> DeleteBudget(Guid budgetId)
+  {
+    var userId = User.FindFirst("sub")?.Value;
+    if (userId is null) return Unauthorized("Unauthorized request");
+
+    var deletedBudget = await budgetService.DeleteBudget(budgetId, userId);
+
+    if (!deletedBudget) return NotFound();
+
+    return NoContent();
   }
 }
