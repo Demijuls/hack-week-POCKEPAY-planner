@@ -1,6 +1,7 @@
 export type Budget = {
   budgetId: string;
   name: string;
+  description?: string;
 };
 
 export type CreateBudgetDTO = {

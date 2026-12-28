@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useBudgets } from "../hooks/useBudgets";
 
 export const Dashboard = () => {
@@ -37,7 +38,9 @@ export const Dashboard = () => {
       </div>
       <ul>
         {budgets.map((b) => (
-          <li key={b.budgetId}>{b.name}</li>
+          <Link to={`/budgets/${b.budgetId}`}>
+            <li key={b.budgetId}>{b.name}</li>
+          </Link>
         ))}
       </ul>
     </>

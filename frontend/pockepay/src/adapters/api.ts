@@ -70,8 +70,16 @@ export const put = <T, O = object>({
 // Budgets
 export const budgetsPath = "/budgets";
 
-export const getBudgets = (token?: string) =>
+export const getBudgets = ({ token }: { token?: string }) =>
   get<Budget[]>({ token, path: budgetsPath });
+
+export const getBudget = ({ token, id }: { token?: string; id: string }) =>
+  get<Budget>({ token, path: `${budgetsPath}/${id}` });
+
+export const deleteBudget = ({ token, id }: { token?: string; id: string }) => {
+  del({ token, path: `${budgetsPath}/${id}` });
+};
+
 export const postBudgets = ({
   token,
   data,
