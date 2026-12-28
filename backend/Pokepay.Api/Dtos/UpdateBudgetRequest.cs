@@ -4,10 +4,13 @@ namespace Pokepay.Api.Dtos;
 
 public class UpdateBudgetRequest()
 {
-  [Required]
+  [Required, StringLength(200)]
   public string Name { get; set; }
-  public string? Description { get; set; }
-  public decimal? PlannedAmount { get; set; }
 
-  // TODO Copy the rest from Create
+  [StringLength(500)]
+  public string? Description { get; set; }
+
+  public decimal? PlannedAmount { get; set; }
+  public string? Currency { get; set; }
+  public IReadOnlyList<MemberResponse[]>? Members { get; set; }
 }

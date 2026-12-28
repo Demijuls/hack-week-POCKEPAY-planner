@@ -63,6 +63,7 @@ public class BudgetService(AppDBContext db) : IBudgetService
     { budget.Description = request.Description; }
     if (request.PlannedAmount is { } amount && !decimal.IsNegative(amount)) { budget.PlannedAmount = amount; }
 
+    //TODO update currency
 
     await db.SaveChangesAsync();
 
