@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Pokepay.Api.Common;
 using Pokepay.Api.Context;
 using Pokepay.Api.Dtos;
 using Pokepay.Api.Mappers;
@@ -11,22 +12,25 @@ namespace Pokepay.Api.Services;
 public class BudgetService(BudgetContext db) : IBudgetService
 {
 
-  public async Task<List<BudgetResponse>> GetAllAsync(string clerkId)
+  public async Task<ServiceResult<List<BudgetResponse>>> GetAllAsync(string clerkId)
   {
-    // TODO Not using clerkId yet
-    var budgets = await db.Budgets.AsNoTracking().ToListAsync();
-    return budgets.Select(b => b.ToResponse()).ToList();
+    // DONE Not using clerkId yet
+    var budgets = await db.Budgets.AsNoTracking().Include(b => b.Members).Where(b => b.Members.Any(m => m.UserId == clerkId)).ToListAsync();
+    var listOfBudgets = budgets.Select(b => b.ToResponse()).ToList();
+
+    return ServiceResult<List<BudgetResponse>>.Ok(listOfBudgets);
   }
 
-  public async Task<BudgetResponse?> GetOneById(string clerkId, Guid budgetId)
+  public async Task<ServiceResult<BudgetResponse?>> GetOneById(string clerkId, Guid budgetId)
   {
-    // TODO clerkId
-    var budget = await db.Budgets.FirstOrDefaultAsync(b => b.BudgetId == budgetId);
+    // DONE clerkId
+    var budget = await db.Budgets.AsNoTracking().Include(b => b.Members).FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.Members.Any(m => m.UserId == clerkId));
 
-    return budget?.ToResponse();
+    if (budget is null) return ServiceResult<BudgetResponse?>.NotFound("Budget not found");
+    return ServiceResult<BudgetResponse?>.Ok(budget?.ToResponse());
   }
 
-  public async Task<BudgetResponse> CreateBudget(string clerkId, CreateBudgetRequest request)
+  public async Task<ServiceResult<BudgetResponse>> CreateBudget(string clerkId, CreateBudgetRequest request)
   {
     var newBudget = new Budget
     {
@@ -34,21 +38,22 @@ public class BudgetService(BudgetContext db) : IBudgetService
       Name = request.Name,
       Description = request.Description,
       PlannedAmount = request.PlannedAmount,
+      Currency = request.Currency,
       OwnerId = clerkId,
-      Members = [],
+      Members = [new Member { UserId = clerkId }],
     };
 
     db.Budgets.Add(newBudget);
     await db.SaveChangesAsync();
 
-    return newBudget.ToResponse();
+    return ServiceResult<BudgetResponse>.Ok(newBudget.ToResponse());
   }
 
-  public async Task<BudgetResponse?> UpdateBudget(Guid budgetId, UpdateBudgetRequest request, string ownerId)
+  public async Task<ServiceResult<BudgetResponse?>> UpdateBudget(string clerkId, Guid budgetId, UpdateBudgetRequest request)
   {
-    var budget = await db.Budgets.FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.OwnerId == ownerId);
+    var budget = await db.Budgets.FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.OwnerId == clerkId);
 
-    if (budget == null) return null;
+    if (budget == null) return ServiceResult<BudgetResponse?>.NotFound("Budget not found");
 
     if (!string.IsNullOrWhiteSpace(request.Name))
     {
@@ -60,18 +65,18 @@ public class BudgetService(BudgetContext db) : IBudgetService
 
     await db.SaveChangesAsync();
 
-    return budget.ToResponse();
+    return ServiceResult<BudgetResponse?>.Ok(budget.ToResponse());
   }
 
-  public async Task<bool> DeleteBudget(Guid budgetId, string ownerId)
+  public async Task<ServiceResult<bool>> DeleteBudget(string clerkId, Guid budgetId)
   {
-    var budget = await db.Budgets.FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.OwnerId == ownerId);
-    if (budget == null) return false; //TODO check proper return
+    var budget = await db.Budgets.FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.OwnerId == clerkId);
+    if (budget == null) return ServiceResult<bool>.NotFound("Budget not found, could not delete"); //DONE check proper return
 
     db.Budgets.Remove(budget);
     await db.SaveChangesAsync();
 
-    return true;
+    return ServiceResult<bool>.NoContent();
   }
 
 }
