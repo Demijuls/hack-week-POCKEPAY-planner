@@ -15,7 +15,7 @@ public class BudgetService(AppDBContext db) : IBudgetService
   public async Task<ServiceResult<List<BudgetResponse>>> GetAllAsync(string clerkId)
   {
     // DONE Not using clerkId yet
-    var budgets = await db.Budgets.AsNoTracking().Include(b => b.Members).Where(b => b.Members.Any(m => m.UserId == clerkId)).ToListAsync();
+    var budgets = await db.Budgets.AsNoTracking().Include(b => b.Members).Include(b => b.Expenses).Where(b => b.Members.Any(m => m.UserId == clerkId)).ToListAsync();
     var listOfBudgets = budgets.Select(b => b.ToResponse()).ToList();
 
     return ServiceResult<List<BudgetResponse>>.Ok(listOfBudgets);
@@ -24,7 +24,7 @@ public class BudgetService(AppDBContext db) : IBudgetService
   public async Task<ServiceResult<BudgetResponse?>> GetOneById(string clerkId, Guid budgetId)
   {
     // DONE clerkId
-    var budget = await db.Budgets.AsNoTracking().Include(b => b.Members).FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.Members.Any(m => m.UserId == clerkId));
+    var budget = await db.Budgets.AsNoTracking().Include(b => b.Members).Include(b => b.Expenses).FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.Members.Any(m => m.UserId == clerkId));
 
     if (budget is null) return ServiceResult<BudgetResponse?>.NotFound("Budget not found");
     return ServiceResult<BudgetResponse?>.Ok(budget?.ToResponse());
@@ -51,7 +51,7 @@ public class BudgetService(AppDBContext db) : IBudgetService
 
   public async Task<ServiceResult<BudgetResponse?>> UpdateBudget(string clerkId, Guid budgetId, UpdateBudgetRequest request)
   {
-    var budget = await db.Budgets.FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.OwnerId == clerkId);
+    var budget = await db.Budgets.Include(b => b.Members).Include(b => b.Expenses).FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.OwnerId == clerkId);
 
     if (budget == null) return ServiceResult<BudgetResponse?>.NotFound("Budget not found");
 
@@ -62,6 +62,7 @@ public class BudgetService(AppDBContext db) : IBudgetService
     if (!string.IsNullOrWhiteSpace(request.Description))
     { budget.Description = request.Description; }
     if (request.PlannedAmount is { } amount && !decimal.IsNegative(amount)) { budget.PlannedAmount = amount; }
+
 
     await db.SaveChangesAsync();
 
