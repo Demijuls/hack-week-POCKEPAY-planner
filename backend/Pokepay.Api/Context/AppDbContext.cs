@@ -7,6 +7,7 @@ namespace Pokepay.Api.Context;
 public class AppDBContext(DbContextOptions<AppDBContext> options) : DbContext(options)
 {
   public DbSet<Budget> Budgets => Set<Budget>();
+  public DbSet<Expense> Expenses => Set<Expense>();
   public DbSet<User> Users => Set<User>();
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
