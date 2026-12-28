@@ -31,15 +31,22 @@ export const send = async <T, O = object>({
 
   const res = await fetch(`${baseUrl}${path}`, opts);
 
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  if (res.status === 204) return undefined as T;
   if (res.ok) return await res.json();
-  throw new Error("Sending api failed");
 };
 
 export const get = <T>({ path, token }: { path: string; token?: string }) => {
   return send<T>({ method: "GET", path, token });
 };
 
-export const del = <T>({ path, token }: { path: string; token?: string }) => {
+export const del = <T = void>({
+  path,
+  token,
+}: {
+  path: string;
+  token?: string;
+}) => {
   return send<T>({ method: "DELETE", path, token });
 };
 
