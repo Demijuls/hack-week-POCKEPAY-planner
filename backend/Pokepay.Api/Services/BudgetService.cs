@@ -9,7 +9,7 @@ using Pokepay.Api.Models;
 
 namespace Pokepay.Api.Services;
 
-public class BudgetService(BudgetContext db) : IBudgetService
+public class BudgetService(AppDBContext db) : IBudgetService
 {
 
   public async Task<ServiceResult<List<BudgetResponse>>> GetAllAsync(string clerkId)
@@ -38,7 +38,7 @@ public class BudgetService(BudgetContext db) : IBudgetService
       Name = request.Name,
       Description = request.Description,
       PlannedAmount = request.PlannedAmount,
-      Currency = request.Currency,
+      Currency = request.Currency ?? "EUR",
       OwnerId = clerkId,
       Members = [new Member { UserId = clerkId }],
     };

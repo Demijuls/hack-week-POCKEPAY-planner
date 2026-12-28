@@ -6,7 +6,7 @@ namespace Pokepay.Api.Seeder;
 
 public static class BudgetSeeder
 {
-  public static void AddBudget(BudgetContext db)
+  public static void AddBudget(AppDBContext db)
   {
     db.Database.EnsureCreated();
 
