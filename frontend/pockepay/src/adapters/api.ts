@@ -83,11 +83,15 @@ export const getBudgets = ({ token }: { token?: string }) =>
 export const getBudget = ({ token, id }: { token?: string; id: string }) =>
   get<Budget>({ token, path: `${budgetsPath}/${id}` });
 
-export const deleteBudget = ({ token, id }: { token?: string; id: string }) => {
-  del({ token, path: `${budgetsPath}/${id}` });
-};
+export const createBudget = ({
+  token,
+  data,
+}: {
+  token?: string;
+  data: CreateBudgetDTO;
+}) => post<Budget>({ data, token, path: `${budgetsPath}` });
 
-export const postBudgets = ({
+export const updateBudget = ({
   token,
   data,
   id,
@@ -95,4 +99,7 @@ export const postBudgets = ({
   token?: string;
   data: CreateBudgetDTO;
   id: string;
-}) => post<Budget>({ data, token, path: `${budgetsPath}/${id}` });
+}) => put<Budget>({ data, token, path: `${budgetsPath}/${id}` });
+
+export const deleteBudget = ({ token, id }: { token?: string; id: string }) =>
+  del({ token, path: `${budgetsPath}/${id}` });
