@@ -4,15 +4,6 @@ import { useBudgets } from "../hooks/useBudgets";
 export const Dashboard = () => {
   const { data: budgets, isPending, isError, error } = useBudgets();
 
-  /* useQuery<Budget[]>({
-    queryKey: ["budgets", userId],
-    queryFn: async () => {
-      const token = await getToken();
-      if (!token) throw new Error("Not signed in");
-      return getBudgets(token);
-    },
-  }); */
-
   if (isPending) return <div>Loading...</div>;
   if (isError) return <div>Error: {error.message}</div>;
 
@@ -38,9 +29,9 @@ export const Dashboard = () => {
       </div>
       <ul>
         {budgets.map((b) => (
-          <Link to={`/budgets/${b.budgetId}`}>
-            <li key={b.budgetId}>{b.name}</li>
-          </Link>
+          <li key={b.budgetId}>
+            <Link to={`/budgets/${b.budgetId}`}>{b.name}</Link>
+          </li>
         ))}
       </ul>
     </>
