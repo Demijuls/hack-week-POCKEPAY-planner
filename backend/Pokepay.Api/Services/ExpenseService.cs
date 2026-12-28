@@ -48,6 +48,8 @@ public class ExpenseService(AppDBContext db) : IExpenseService
 
         var newExpense = new Expense
         {
+            Name = expense.name,
+            Amount = expense.amount,
             BudgetId = new Guid(budgetId), // TODO Guid and strings...
             Budget = budget,
             ExpenseId = new Guid(),

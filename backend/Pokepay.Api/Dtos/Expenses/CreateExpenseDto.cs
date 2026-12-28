@@ -1,4 +1,4 @@
 namespace Pokepay.Api.Dtos.Expenses;
 
 
-public record CreateExpenseDto(decimal amount);
+public record CreateExpenseDto(string name, decimal amount);

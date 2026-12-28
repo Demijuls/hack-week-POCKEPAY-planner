@@ -34,5 +34,36 @@ public class AppDBContext(DbContextOptions<AppDBContext> options) : DbContext(op
       user.HasAlternateKey(u => u.ClerkId);
       user.Property(u => u.ClerkId).HasMaxLength(200);
     });
+
+    modelBuilder.Entity<Expense>(expense =>
+    {
+      // TODO Properties??
+
+      expense.ToTable("Expenses");
+
+      // TODO On delete cascade might be too harsh
+      expense.HasOne(e => e.Budget)
+        .WithMany(b => b.Expenses)
+        .HasForeignKey(e => e.BudgetId)
+        .IsRequired()
+        .OnDelete(DeleteBehavior.Cascade);
+    });
+
+    modelBuilder.Entity<ExpenseShare>(expShare =>
+    {
+      // TODO Properties??
+
+      expShare.ToTable("ExpenseShares");
+
+      expShare.HasOne(e => e.Expense)
+        .WithMany(e => e.Shares)
+        .HasForeignKey(e => e.ExpenseId)
+        .IsRequired();
+
+      expShare.HasOne(e => e.User)
+        .WithMany(u => u.Shares)
+        .HasForeignKey(e => e.UserId)
+        .IsRequired();
+    });
   }
 }
