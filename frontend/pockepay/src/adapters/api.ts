@@ -12,7 +12,7 @@ export const send = async <T, O = object>({
   path: string;
   data?: O;
   token?: string;
-}): Promise<T | undefined> => {
+}): Promise<T> => {
   if (!token) throw new Error("Not authorized");
   if (!baseUrl) throw new Error("VITE_API_URL is not set");
 
@@ -33,21 +33,11 @@ export const send = async <T, O = object>({
 
   if (!res.ok) throw new Error(`Request failed: ${res.status}`);
   if (res.status === 204) return undefined as T;
-  if (res.ok) return await res.json();
+  return await res.json();
 };
 
 export const get = <T>({ path, token }: { path: string; token?: string }) => {
   return send<T>({ method: "GET", path, token });
-};
-
-export const del = <T = void>({
-  path,
-  token,
-}: {
-  path: string;
-  token?: string;
-}) => {
-  return send<T>({ method: "DELETE", path, token });
 };
 
 export const post = <T, O = object>({
@@ -72,6 +62,16 @@ export const put = <T, O = object>({
   token?: string;
 }) => {
   return send<T, O>({ method: "PUT", path, data, token });
+};
+
+export const del = <T = void>({
+  path,
+  token,
+}: {
+  path: string;
+  token?: string;
+}) => {
+  return send<T>({ method: "DELETE", path, token });
 };
 
 // Budgets
