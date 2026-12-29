@@ -8,4 +8,6 @@ public class ExpenseShare
   public required string ClerkId { get; set; }
   public User User { get; set; } = null!;
   public decimal PaidAmount { get; set; }
+
+  public decimal OwedAmount { get; set; }
 }

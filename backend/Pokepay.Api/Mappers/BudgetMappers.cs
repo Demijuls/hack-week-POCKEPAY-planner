@@ -13,6 +13,6 @@ public static class BudgetMappers
     budget.PlannedAmount,
     budget.Currency,
     budget.Members.ConvertAll(x => MemberMappers.ToResponse(x)),
-    budget.Expenses.Sum(e => e.Amount)
+    budget.Expenses.Where(e => !e.IsPayment).Sum(e => e.Amount)
   );
 }

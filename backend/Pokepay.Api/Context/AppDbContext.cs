@@ -9,6 +9,7 @@ public class AppDBContext(DbContextOptions<AppDBContext> options) : DbContext(op
   public DbSet<Budget> Budgets => Set<Budget>();
   public DbSet<Expense> Expenses => Set<Expense>();
   public DbSet<User> Users => Set<User>();
+  public DbSet<Member> Members => Set<Member>();
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
   {
@@ -31,15 +32,31 @@ public class AppDBContext(DbContextOptions<AppDBContext> options) : DbContext(op
     modelBuilder.Entity<User>(user =>
     {
       user.ToTable("Users");
-      user.HasAlternateKey(u => u.ClerkId);
+      user.HasKey(u => u.ClerkId);
       user.Property(u => u.ClerkId).HasMaxLength(200);
     });
 
+    modelBuilder.Entity<Member>(member =>
+    {
+      member.ToTable("Members");
+      member.HasKey(m => new { m.ClerkId, m.BudgetId });
+
+      member.HasOne(m => m.User)
+        .WithMany()
+        .HasForeignKey(m => m.ClerkId)
+        .OnDelete(DeleteBehavior.Restrict);
+
+      member.HasOne(m => m.Budget)
+        .WithMany(b => b.Members)
+        .HasForeignKey(m => m.BudgetId)
+        .OnDelete(DeleteBehavior.Cascade);
+    });
+
+
     modelBuilder.Entity<Expense>(expense =>
     {
-      // TODO Properties??
-
       expense.ToTable("Expenses");
+      expense.Property(e => e.Name).IsRequired().HasMaxLength(200);
 
       // TODO On delete cascade might be too harsh
       expense.HasOne(e => e.Budget)
@@ -47,23 +64,27 @@ public class AppDBContext(DbContextOptions<AppDBContext> options) : DbContext(op
         .HasForeignKey(e => e.BudgetId)
         .IsRequired()
         .OnDelete(DeleteBehavior.Cascade);
+      expense.Property(e => e.Amount).HasPrecision(18, 2);
     });
 
     modelBuilder.Entity<ExpenseShare>(expShare =>
     {
-      // TODO Properties??
-
       expShare.ToTable("ExpenseShares");
+      expShare.Property(e => e.PaidAmount).HasPrecision(18, 2);
+      expShare.Property(e => e.OwedAmount).HasPrecision(18, 2);
+      expShare.HasIndex(e => new { e.ExpenseId, e.ClerkId }).IsUnique();
 
       expShare.HasOne(e => e.Expense)
         .WithMany(e => e.Shares)
         .HasForeignKey(e => e.ExpenseId)
-        .IsRequired();
+        .IsRequired().OnDelete(DeleteBehavior.Cascade);
 
       expShare.HasOne(e => e.User)
         .WithMany(u => u.Shares)
         .HasForeignKey(e => e.ClerkId)
-        .IsRequired();
+        .IsRequired().OnDelete(DeleteBehavior.Restrict);
+
+      expShare.Property(e => e.PaidAmount).HasPrecision(18, 2);
     });
   }
 }
