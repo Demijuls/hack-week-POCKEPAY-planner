@@ -7,7 +7,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-heading);
   --font-sans: 'Figtree Variable', sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -55,6 +55,7 @@
   --color-bun: #937B63;
   --color-sauce: #931F1D;
   --color-field: #E4F6FB;
+  --color-input-field: #eef4de;
 
   /* Text */
   --font-heading: "Raleway Variable", ui-sans-serif, system-ui, sans-serif;
@@ -62,14 +63,17 @@
 
 :root {
   --background: #FFF7E0;
+
   --muted: #a0e5f3;
   --foreground: #1D201F;
   --card: #FFFFFF;
   --card-foreground: #1D201F;
   --popover: #FFFFFF;
   --popover-foreground: #1D201F;
-  --primary: #F9CB40;
-  --primary-foreground: #1D201F;
+  /* --primary: #F9CB40; */
+  --primary: #08124b;
+  /* --primary-foreground: #1D201F; */
+  --primary-foreground: #FFFBFE;
   --secondary: #fff3c7;
   --secondary-foreground: #1D201F;
   --accent: #F9CB40;
