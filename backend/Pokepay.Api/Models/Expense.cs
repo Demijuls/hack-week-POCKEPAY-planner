@@ -7,8 +7,9 @@ public class Expense
   public Guid ExpenseId { get; set; }
   public Guid BudgetId { get; set; }
   public Budget Budget { get; set; } = null!;
-  public string Name { get; set; }
+  public string Name { get; set; } = null!;
   public decimal Amount { get; set; }
+  public string ClerkIdPayer { get; set; } = null!;
 
   public List<ExpenseShare> Shares { get; set; } = [];
   public DateTime PaidOn { get; set; }
