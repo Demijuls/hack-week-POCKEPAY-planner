@@ -26,8 +26,8 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<IBudgetService, BudgetService>();
-// builder.Services.AddDbContext<BudgetContext>(opts => opts.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
-builder.Services.AddDbContext<BudgetContext>(opts => opts.UseInMemoryDatabase("Wist"));
+builder.Services.AddDbContext<AppDBContext>(opts => opts.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+// builder.Services.AddDbContext<AppDBContext>(opts => opts.UseInMemoryDatabase("Wist"));
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(jwtOpts =>
 {
     jwtOpts.Authority = builder.Configuration["Clerk:Authority"];
@@ -48,7 +48,9 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
-    BudgetSeeder.AddBudget(scope.ServiceProvider.GetRequiredService<BudgetContext>());
+    var db = scope.ServiceProvider.GetRequiredService<AppDBContext>();
+    await db.Database.MigrateAsync();
+    // BudgetSeeder.AddBudget(scope.ServiceProvider.GetRequiredService<AppDBContext>());
 }
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

@@ -1,23 +1,108 @@
-import type { Budget } from "../types/types";
+import type { Budget, CreateBudgetDTO } from "../types/types";
 
 export const baseUrl = import.meta.env.VITE_API_URL;
 
-export const budgetsPath = "/budgets";
+export const send = async <T, O = object>({
+  method,
+  path,
+  data,
+  token,
+}: {
+  method: string;
+  path: string;
+  data?: O;
+  token?: string;
+}): Promise<T> => {
+  if (!token) throw new Error("Not authorized");
+  if (!baseUrl) throw new Error("VITE_API_URL is not set");
 
-export const api = {
-  get: async <T>(token: string, endpoint: string): Promise<T> => {
-    if (!token) throw new Error("Not signed in");
-    if (!baseUrl) throw new Error("VITE_API_URL is not set");
-    const res = await fetch(`${baseUrl}${endpoint}`, {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    if (!res.ok) throw new Error(`Request failed, ${res.status}`);
-    return res.json() as Promise<T>;
-  },
+  const opts: {
+    method: string;
+    headers: { [key: string]: string };
+    body?: string;
+  } = { method, headers: {} };
+
+  opts.headers["Authorization"] = `Bearer ${token}`;
+
+  if (data) {
+    opts.headers["Content-Type"] = "application/json";
+    opts.body = JSON.stringify(data);
+  }
+
+  const res = await fetch(`${baseUrl}${path}`, opts);
+
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  if (res.status === 204) return undefined as T;
+  return await res.json();
 };
 
-export const getBudgets = (token: string) =>
-  api.get<Budget[]>(token, budgetsPath);
+export const get = <T>({ path, token }: { path: string; token?: string }) => {
+  return send<T>({ method: "GET", path, token });
+};
+
+export const post = <T, O = object>({
+  path,
+  data,
+  token,
+}: {
+  path: string;
+  data: O;
+  token?: string;
+}) => {
+  return send<T, O>({ method: "POST", path, data, token });
+};
+
+export const put = <T, O = object>({
+  path,
+  data,
+  token,
+}: {
+  path: string;
+  data: O;
+  token?: string;
+}) => {
+  return send<T, O>({ method: "PUT", path, data, token });
+};
+
+export const del = <T = void>({
+  path,
+  token,
+}: {
+  path: string;
+  token?: string;
+}) => {
+  return send<T>({ method: "DELETE", path, token });
+};
+
+// Budgets
+export const budgetsPath = "/budgets";
+
+export const getBudgets = ({ token }: { token?: string }) =>
+  get<Budget[]>({ token, path: budgetsPath });
+
+export const getBudget = ({ token, id }: { token?: string; id: string }) =>
+  get<Budget>({ token, path: `${budgetsPath}/${id}` });
+
+export const createBudget = ({
+  token,
+  data,
+}: {
+  token?: string;
+  data: CreateBudgetDTO;
+}) => post<Budget>({ data, token, path: `${budgetsPath}` });
+
+export const updateBudget = ({
+  token,
+  data,
+  id,
+}: {
+  token?: string;
+  data: CreateBudgetDTO;
+  id: string;
+}) => put<Budget>({ data, token, path: `${budgetsPath}/${id}` });
+
+export const deleteBudget = ({ token, id }: { token?: string; id: string }) =>
+  del({ token, path: `${budgetsPath}/${id}` });
+
+export const getCurrencies = ({ token }: { token?: string }) =>
+  get<string[]>({ token, path: "/currencies" });

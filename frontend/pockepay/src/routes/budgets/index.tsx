@@ -1,13 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { Dashboard } from "../../components/Dashboard";
 
 export const Route = createFileRoute("/budgets/")({
-  component: RouteComponent,
+  component: Dashboard,
 });
-
-function RouteComponent() {
-  return (
-    <div>
-      <div>Hello "/budgets/"!</div>
-    </div>
-  );
-}
