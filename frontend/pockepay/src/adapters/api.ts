@@ -103,3 +103,6 @@ export const updateBudget = ({
 
 export const deleteBudget = ({ token, id }: { token?: string; id: string }) =>
   del({ token, path: `${budgetsPath}/${id}` });
+
+export const getCurrencies = ({ token }: { token?: string }) =>
+  get<string[]>({ token, path: "/currencies" });
