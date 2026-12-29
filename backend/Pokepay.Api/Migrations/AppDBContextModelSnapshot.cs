@@ -75,6 +75,10 @@ namespace Pokepay.Api.Migrations
                     b.Property<Guid>("BudgetId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ClerkIdPayer")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 

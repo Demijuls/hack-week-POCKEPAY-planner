@@ -29,14 +29,14 @@ public static class BudgetSeeder
     budget.Expenses.Add(new Expense
     {
       Name = "Flights",
+      ClerkIdPayer = clerkId,
+      BudgetId = budget.BudgetId,
       Amount = 320,
       PaidOn = new DateTime(2026, 12, 20, 16, 34, 56),
       // Shares = [new ExpenseShare { ClerkId = clerkId, PaidAmount = 320, OwedAmount = 320 }]
     });
 
     db.Budgets.Add(budget);
-    db.SaveChanges();
-
     db.SaveChanges();
   }
 }
