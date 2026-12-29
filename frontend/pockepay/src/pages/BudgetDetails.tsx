@@ -3,8 +3,8 @@ import { useBudget } from "../hooks/useBudget";
 import { useState } from "react";
 import { useBudgetMutations } from "../hooks/useBudgetMutations";
 import { EditBudget } from "../components/EditBudget";
-
-import { useAuth } from "@clerk/react";
+import { btnPrimary } from "@/lib/buttons";
+// import { useAuth } from "@clerk/react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -17,12 +17,37 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { formatMoney } from "@/lib/format";
 
-const primaryBtn = "h-11 rounded-full border-2 border-sauce text-base";
-const secondaryBtn = "h-11 rounded-full text-base";
+const Stat = ({
+  label,
+  value,
+  big,
+  className = "",
+}: {
+  label: string;
+  value: string;
+  big?: boolean;
+  className?: string;
+}) => (
+  <Card className={`shadow-sm ${className}`}>
+    <CardContent className="p-5">
+      <p className="text-sm text-muted-foreground">{label}</p>
+      <p
+        className={`wrap-break-word font-bold tabular-nums ${big ? "text-3xl" : "text-xl"}`}
+      >
+        {value}
+      </p>
+    </CardContent>
+  </Card>
+);
+
+const secondaryBtn =
+  "h-12 rounded-full border-2 border-primary/40 bg-card px-7 text-base font-semibold text-primary shadow-none hover:bg-ketchup/10";
 
 export const BudgetDetailPage = () => {
-  const { userId } = useAuth();
+  // const { userId } = useAuth();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const { budgetId } = useParams({ from: "/budgets/$budgetId/" });
@@ -37,14 +62,15 @@ export const BudgetDetailPage = () => {
   if (isEditing)
     return <EditBudget budget={data} onDone={() => setIsEditing(false)} />;
 
-  const isOwner = data.ownerId === userId;
+  // const isOwner = data.ownerId === userId;
+  const currency = data.currency ?? "EUR";
 
   const createInvite = () => {
     setInviteLink(`${window.location.origin}/invite/${crypto.randomUUID()}`);
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Link to="/budgets/" className="text-sm font-medium text-sauce">
         All budgets
       </Link>
@@ -52,57 +78,72 @@ export const BudgetDetailPage = () => {
         <EditBudget budget={data} onDone={() => setIsEditing(false)} />
       ) : (
         <>
-          <h1>Budget name: {data.name}</h1>
+          <h1>{data.name}</h1>
           {data.description && (
             <p className="text-muted-foreground">{data.description}</p>
           )}
-          <p className="flex flex-wrap gap-x-4 gap-y-1">
-            <span> Planned: {data.plannedAmount ?? ""} </span>
-            <span> Spent: {data.spentAmount}</span>
-            <span> Currency: {data.currency ?? ""}</span>
-            <span> Members: {data.members.length}</span>
-          </p>
 
-          {isOwner && (
-            <Button type="button" onClick={() => setIsEditing(true)}>
-              Edit
-            </Button>
-          )}
+          <Button
+            nativeButton={false}
+            render={
+              <Link
+                to="/budgets/$budgetId/expenses/new-expense"
+                params={{ budgetId }}
+              />
+            }
+            className={btnPrimary}
+          >
+            Add expense
+          </Button>
 
-          <div className="flex flex-wrap gap-3">
-            <Button
-              nativeButton={false}
-              render={
-                <Link
-                  to="/budgets/$budgetId/expenses/new-expense"
-                  params={{ budgetId }}
-                />
+          <Button type="button" className={secondaryBtn} onClick={createInvite}>
+            Add member
+          </Button>
+
+          <div className="grid grid-cols-2 gap-3">
+            <Stat
+              big
+              className="col-span-2"
+              label="Total spent"
+              value={formatMoney(data.spentAmount, currency)}
+            />
+            <Stat
+              label="Planned"
+              value={
+                data.plannedAmount != null
+                  ? formatMoney(data.plannedAmount, currency)
+                  : "—"
               }
-              className={primaryBtn}
-            >
-              Add expense
-            </Button>
+            />
+            <Stat label="Members" value={String(data.members.length)} />
+          </div>
 
-            <Button
-              type="button"
-              variant="outline"
-              className={secondaryBtn}
-              onClick={createInvite}
-            >
-              Add member
-            </Button>
-
-            {isOwner && (
+          <>
+            <div className="flex flex-wrap gap-3">
               <Button
                 type="button"
-                variant="outline"
                 className={secondaryBtn}
                 onClick={() => setIsEditing(true)}
               >
                 Edit
               </Button>
-            )}
-          </div>
+            </div>
+
+            <div className="space-y-2">
+              <Button
+                type="button"
+                variant="destructive"
+                onClick={() => setConfirmOpen(true)}
+              >
+                Delete budget
+              </Button>
+              {del.isError && (
+                <p role="alert" className="text-sm text-sauce">
+                  Error: {del.error.message}
+                </p>
+              )}
+            </div>
+          </>
 
           {inviteLink && (
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -117,7 +158,7 @@ export const BudgetDetailPage = () => {
               />
               <Button
                 type="button"
-                className={primaryBtn}
+                className={btnPrimary}
                 onClick={async () => {
                   await navigator.clipboard.writeText(inviteLink);
                   toast.success("Link copied");
@@ -125,23 +166,6 @@ export const BudgetDetailPage = () => {
               >
                 Copy link
               </Button>
-            </div>
-          )}
-          {isOwner && (
-            <div className="space-y-2">
-              <Button
-                type="button"
-                variant="destructive"
-                className={secondaryBtn}
-                onClick={() => setConfirmOpen(true)}
-              >
-                Delete budget
-              </Button>
-              {del.isError && (
-                <p role="alert" className="text-sm text-sauce">
-                  Error: {del.error.message}
-                </p>
-              )}
             </div>
           )}
 

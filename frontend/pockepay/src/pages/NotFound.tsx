@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { btnPrimary } from "@/lib/buttons";
 
 export const NotFound = () => (
   <div className="flex min-h-[60dvh] flex-col items-center justify-center gap-4 text-center">
@@ -16,7 +17,7 @@ export const NotFound = () => (
     <Button
       nativeButton={false}
       render={<Link to="/" />}
-      className="h-11 rounded-full border-2 border-sauce px-8 text-base"
+      className={btnPrimary}
     >
       Back home
     </Button>

@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { Budget } from "../types/types";
+import { CURRENCIES } from "@/lib/currencies";
 
 export type BudgetFormValues = {
   name: string;
@@ -24,9 +25,11 @@ type Props = {
   onCancel: () => void;
 };
 
+const names = new Intl.DisplayNames(["en"], { type: "currency" });
+
 export const BudgetForm = ({
   initial,
-  currencies,
+  // currencies,
   lockedCurrency,
   submitLabel,
   pendingLabel,
@@ -97,7 +100,7 @@ export const BudgetForm = ({
 
         {lockedCurrency ? (
           <p className="text-sm">
-            <span className="font-medium">Currency:</span> {lockedCurrency}{" "}
+            <span className="font-medium">Currency:</span> {lockedCurrency}
             <span className="text-muted-foreground">(can't be changed)</span>
           </p>
         ) : (
@@ -107,11 +110,11 @@ export const BudgetForm = ({
               id="currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="h-11 w-full rounded-md border border-input bg-transparent px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-11 w-full rounded-md border border-input bg-card px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {(currencies ?? ["EUR"]).map((c) => (
+              {CURRENCIES.map((c) => (
                 <option key={c} value={c}>
-                  {c}
+                  {c} · {names.of(c)}
                 </option>
               ))}
             </select>
@@ -128,12 +131,7 @@ export const BudgetForm = ({
           <Button type="submit" className="h-11 text-base">
             {isPending ? pendingLabel : submitLabel}
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 text-base"
-            onClick={onCancel}
-          >
+          <Button type="button" className="h-11 text-base" onClick={onCancel}>
             Cancel
           </Button>
         </div>

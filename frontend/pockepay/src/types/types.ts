@@ -8,6 +8,7 @@ export type Budget = {
   // expenses: Expense[];
   members: Member[];
   spentAmount: number;
+  createdAt: string;
 };
 
 export type CreateBudgetDTO = {
@@ -27,6 +28,24 @@ export type UpdateBudgetRequest = {
 };
 
 export type Member = {
-  userId: string;
+  clerkId: string;
   joinedAt: string;
+};
+
+export type ExpenseShare = {
+  ExpenseShareId: string; // match whatever the API actually sends
+  paidAmount: number;
+  owedAmount: number;
+};
+
+export type Expense = {
+  expenseId: string;
+  budgetId: string;
+  name: string;
+  amount: number;
+  isPayment: boolean;
+  isPersonal: boolean;
+  paidOn: string;
+  createdAt: string;
+  shares: ExpenseShare[];
 };

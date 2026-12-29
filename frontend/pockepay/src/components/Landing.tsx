@@ -22,14 +22,14 @@ export const Landing = () => (
     </ul>
     <div className="flex w-full max-w-xs flex-col gap-3">
       <SignUpButton mode="modal">
-        <Button className="h-14 rounded-full border-2 border-sauce text-lg">
+        <Button className="h-14 rounded-full border-2 text-lg">
           Create account
         </Button>
       </SignUpButton>
       <SignInButton mode="modal">
         <Button
           variant="secondary"
-          className="h-14 rounded-full border-2 border-sauce text-lg"
+          className="h-14 rounded-full border-2 text-lg"
         >
           Sign in
         </Button>
