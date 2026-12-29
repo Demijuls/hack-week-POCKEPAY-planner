@@ -31,10 +31,17 @@ export const BudgetCard = ({ budget }: { budget: Budget }) => {
             </span>
           </div>
 
-          <p className="text-sm text-muted-foreground">
-            {formatMoney(budget.spentAmount, cur)} spent
-            {hasPlan && <> of {formatMoney(planned, cur)}</>}
-          </p>
+          <div>
+            <p className="text-sm text-muted-foreground">Total spent</p>
+            <p className="text-2xl font-bold tabular-nums">
+              {formatMoney(budget.spentAmount, cur)}
+              {hasPlan && (
+                <span className="text-base font-medium text-muted-foreground">
+                  of {formatMoney(planned, cur)}
+                </span>
+              )}
+            </p>
+          </div>
 
           {hasPlan && (
             <div

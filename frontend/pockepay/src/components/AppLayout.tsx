@@ -7,7 +7,7 @@ const tab =
 
 export const AppLayout = () => (
   <div className="min-h-dvh bg-background text-foreground">
-    <main className="mx-auto w-full max-w-2xl px-4 pb-28 pt-6">
+    <main className="mx-auto w-full max-w-2xl px-5 pb-32 pt-8">
       <Outlet />
     </main>
 
