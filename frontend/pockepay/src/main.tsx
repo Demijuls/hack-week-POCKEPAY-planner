@@ -6,6 +6,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 
 import { routeTree } from "./routeTree.gen";
+import { ErrorPage } from "./pages/ErrorPage";
+import { NotFound } from "./pages/NotFound";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -17,6 +19,8 @@ const queryClient = new QueryClient({
 
 const router = createRouter({
   routeTree,
+  defaultNotFoundComponent: NotFound,
+  defaultErrorComponent: ErrorPage,
 });
 
 declare module "@tanstack/react-router" {

@@ -1,9 +1,9 @@
 import { Link, Outlet } from "@tanstack/react-router";
 import { Show, SignInButton, UserButton } from "@clerk/react";
-import { House, Receipt, UserRound } from "lucide-react";
+import { Toaster } from "@/components/ui/sonner";
 
 const tab =
-  "flex min-h-14 flex-1 flex-col items-center justify-center gap-1 border-t-2 border-transparent text-xs font-medium text-muted-foreground data-[status=active]:border-sauce data-[status=active]:text-sauce";
+  "flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium text-background/75 transition-colors data-[status=active]:bg-background/12 data-[status=active]:font-bold data-[status=active]:text-mustard";
 
 export const AppLayout = () => (
   <div className="min-h-dvh bg-background text-foreground">
@@ -13,15 +13,13 @@ export const AppLayout = () => (
 
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 border-t bg-background pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] mx-auto max-w-md rounded-full bg-foreground p-1.5 shadow-lg"
     >
-      <div className="mx-auto flex max-w-2xl">
+      <div className="flex gap-1">
         <Link to="/" activeOptions={{ exact: true }} className={tab}>
-          <House aria-hidden className="size-5" />
           Home
         </Link>
         <Link to="/expenses" className={tab}>
-          <Receipt aria-hidden className="size-5" />
           Expenses
         </Link>
         <div className={tab}>
@@ -31,11 +29,7 @@ export const AppLayout = () => (
           </Show>
           <Show when="signed-out">
             <SignInButton mode="modal">
-              <button
-                type="button"
-                className="flex flex-col items-center gap-1"
-              >
-                <UserRound aria-hidden className="size-5" />
+              <button type="button" className="size-full">
                 Sign in
               </button>
             </SignInButton>
@@ -43,5 +37,7 @@ export const AppLayout = () => (
         </div>
       </div>
     </nav>
+
+    <Toaster position="top-center" />
   </div>
 );

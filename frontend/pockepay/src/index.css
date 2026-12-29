@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/figtree";
+@import "@fontsource-variable/raleway";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -54,12 +55,14 @@
   --color-bun: #937B63;
   --color-sauce: #931F1D;
   --color-field: #E4F6FB;
+
+  /* Text */
+  --font-heading: "Raleway Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  /* --background: #FFFBFE; */
   --background: #FFF7E0;
-  --muted: #F1E7C8;
+  --muted: #a0e5f3;
   --foreground: #1D201F;
   --card: #FFFFFF;
   --card-foreground: #1D201F;
@@ -67,53 +70,17 @@
   --popover-foreground: #1D201F;
   --primary: #F9CB40;
   --primary-foreground: #1D201F;
-  /* --primary: #931F1D;
-  --primary-foreground: #FFFBFE; */
-  --secondary: #90DDF0;
+  --secondary: #fff3c7;
   --secondary-foreground: #1D201F;
   --accent: #F9CB40;
   --accent-foreground: #1D201F;
-  /* --muted: #E8ECF3; */
   --muted-foreground: #6F5B47;
   --destructive: #931F1D;
   --destructive-foreground: #FFFBFE;
-  --border: #A7A2A9;
+  --border: #EADFC2;
   --input: #937B63;
   --ring: #931F1D;
-  --radius: 1.5rem;
-  /* --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0); */
-
+  --radius: 1.5rem
 }
 
 .dark {
@@ -153,6 +120,16 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-heading);
+    }
+
+    h1 {
+      @apply break-words text-4xl font-semibold tracking-tight sm:text-5xl;
+    }
   }
 
   body {

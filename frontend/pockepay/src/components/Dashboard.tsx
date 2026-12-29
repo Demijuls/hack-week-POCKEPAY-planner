@@ -29,10 +29,10 @@ export const Dashboard = () => {
         className="grid grid-cols-2 gap-4 rounded-2xl border-l-8 border-sauce bg-accent p-5 text-accent-foreground"
       >
         <div>
-          <p className="text-sm font-medium">Total spent</p>
+          <p className="text-sm font-medium text-mustard">Total spent</p>
           <p className="wrap-break-word text-xl font-bold">—</p>
-          <p className="text-sm font-medium">Total owed</p>
-          <p className="wrap-break-word text-xl font-bold">—</p>
+          {/* <p className="text-sm font-medium">Total owed</p>
+          <p className="wrap-break-word text-xl font-bold">—</p> */}
         </div>
       </section>
       <Button

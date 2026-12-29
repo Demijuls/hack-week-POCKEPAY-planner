@@ -33,7 +33,7 @@ export const EditBudget = ({ budget, onDone }: Props) => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Budget name: {budget.name}</h1>
+      <h1 className="">Budget name: {budget.name}</h1>
       <BudgetForm
         initial={budget}
         lockedCurrency={budget.currency ?? "EUR"}

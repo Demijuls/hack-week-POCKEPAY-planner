@@ -20,7 +20,7 @@ export const BudgetCard = ({ budget }: { budget: Budget }) => {
       params={{ budgetId: budget.budgetId }}
       className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
-      <Card className="transition-colors hover:bg-muted">
+      <Card className="transition-colors shadow-sm hover:bg-muted">
         <CardContent className="space-y-3 p-4">
           <div className="flex items-start justify-between gap-3">
             <h3 className="text-lg font-semibold">{budget.name}</h3>

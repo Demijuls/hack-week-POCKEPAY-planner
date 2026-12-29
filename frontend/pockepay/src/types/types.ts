@@ -1,5 +1,6 @@
 export type Budget = {
   budgetId: string;
+  ownerId: string;
   name: string;
   description: string | null;
   plannedAmount: number | null;

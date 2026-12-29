@@ -36,7 +36,7 @@ export const NewBudget = () => {
   return (
     <div className="space-y-6">
       <Link to="/">← Cancel</Link>
-      <h1 className="text-2xl font-bold">New budget</h1>
+      <h1 className="">New budget</h1>
       <BudgetForm
         currencies={currencies.data}
         submitLabel="Create budget"
