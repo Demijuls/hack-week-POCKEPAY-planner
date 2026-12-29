@@ -89,8 +89,8 @@ namespace Pokepay.Api.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<DateOnly>("PaidOn")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("PaidOn")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTimeOffset?>("UpdatedAt")
                         .HasColumnType("datetimeoffset");
@@ -108,6 +108,10 @@ namespace Pokepay.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ClerkId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<Guid>("ExpenseId")
                         .HasColumnType("uniqueidentifier");
 
@@ -118,10 +122,6 @@ namespace Pokepay.Api.Migrations
                     b.Property<decimal>("PaidAmount")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("ClerkId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("ExpenseShareId");
 
@@ -195,16 +195,16 @@ namespace Pokepay.Api.Migrations
 
             modelBuilder.Entity("Pokepay.Api.Models.ExpenseShare", b =>
                 {
-                    b.HasOne("Pokepay.Api.Models.Expense", "Expense")
-                        .WithMany("Shares")
-                        .HasForeignKey("ExpenseId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("Pokepay.Api.Models.User", "User")
                         .WithMany("Shares")
                         .HasForeignKey("ClerkId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Pokepay.Api.Models.Expense", "Expense")
+                        .WithMany("Shares")
+                        .HasForeignKey("ExpenseId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Expense");
