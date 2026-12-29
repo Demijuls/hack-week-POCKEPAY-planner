@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Pokepay.Api.Common;
 using Pokepay.Api.Context;
@@ -55,19 +53,29 @@ public class BudgetService(AppDBContext db) : IBudgetService
 
   public async Task<ServiceResult<BudgetResponse?>> UpdateBudget(string clerkId, Guid budgetId, UpdateBudgetRequest request)
   {
+    if (string.IsNullOrWhiteSpace(request.Name))
+      return ServiceResult<BudgetResponse?>.BadRequest("Name is required");
+
+    if (request.PlannedAmount is < 0)
+      return ServiceResult<BudgetResponse?>.BadRequest("Planned amount can't be negative");
+
     var budget = await db.Budgets.Include(b => b.Members).Include(b => b.Expenses).FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.OwnerId == clerkId);
 
     if (budget == null) return ServiceResult<BudgetResponse?>.NotFound("Budget not found");
 
-    if (!string.IsNullOrWhiteSpace(request.Name))
-    {
-      budget.Name = request.Name;
-    }
-    if (!string.IsNullOrWhiteSpace(request.Description))
-    { budget.Description = request.Description; }
-    if (request.PlannedAmount is { } amount && !decimal.IsNegative(amount)) { budget.PlannedAmount = amount; }
+    budget.Name = request.Name.Trim();
+    budget.Description = string.IsNullOrWhiteSpace(request.Description) ? null : request.Description.Trim();
+    budget.PlannedAmount = request.PlannedAmount;
+    budget.UpdatedAt = DateTimeOffset.UtcNow;
 
-    //TODO update currency
+    // if (!string.IsNullOrWhiteSpace(request.Name))
+    // {
+    //   budget.Name = request.Name;
+    // }
+    // if (!string.IsNullOrWhiteSpace(request.Description))
+    // { budget.Description = request.Description; }
+    // if (request.PlannedAmount is { } amount && !decimal.IsNegative(amount)) { budget.PlannedAmount = amount; }
+
 
     await db.SaveChangesAsync();
 
