@@ -15,7 +15,7 @@ public class BudgetService(AppDBContext db) : IBudgetService
   public async Task<ServiceResult<List<BudgetResponse>>> GetAllAsync(string clerkId)
   {
     // DONE Not using clerkId yet
-    var budgets = await db.Budgets.AsNoTracking().Include(b => b.Members).Include(b => b.Expenses).Where(b => b.Members.Any(m => m.UserId == clerkId)).ToListAsync();
+    var budgets = await db.Budgets.AsNoTracking().Include(b => b.Members).Include(b => b.Expenses).Where(b => b.Members.Any(m => m.ClerkId == clerkId)).ToListAsync();
     var listOfBudgets = budgets.Select(b => b.ToResponse()).ToList();
 
     return ServiceResult<List<BudgetResponse>>.Ok(listOfBudgets);
@@ -24,7 +24,7 @@ public class BudgetService(AppDBContext db) : IBudgetService
   public async Task<ServiceResult<BudgetResponse?>> GetOneById(string clerkId, Guid budgetId)
   {
     // DONE clerkId
-    var budget = await db.Budgets.AsNoTracking().Include(b => b.Members).Include(b => b.Expenses).FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.Members.Any(m => m.UserId == clerkId));
+    var budget = await db.Budgets.AsNoTracking().Include(b => b.Members).Include(b => b.Expenses).FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.Members.Any(m => m.ClerkId == clerkId));
 
     if (budget is null) return ServiceResult<BudgetResponse?>.NotFound("Budget not found");
     return ServiceResult<BudgetResponse?>.Ok(budget?.ToResponse());
@@ -40,7 +40,7 @@ public class BudgetService(AppDBContext db) : IBudgetService
       PlannedAmount = request.PlannedAmount,
       Currency = request.Currency ?? "EUR",
       OwnerId = clerkId,
-      Members = [new Member { UserId = clerkId }],
+      Members = [new Member { ClerkId = clerkId }],
     };
 
     db.Budgets.Add(newBudget);

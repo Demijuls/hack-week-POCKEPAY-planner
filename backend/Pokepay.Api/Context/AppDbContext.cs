@@ -62,7 +62,7 @@ public class AppDBContext(DbContextOptions<AppDBContext> options) : DbContext(op
 
       expShare.HasOne(e => e.User)
         .WithMany(u => u.Shares)
-        .HasForeignKey(e => e.UserId)
+        .HasForeignKey(e => e.ClerkId)
         .IsRequired();
     });
   }

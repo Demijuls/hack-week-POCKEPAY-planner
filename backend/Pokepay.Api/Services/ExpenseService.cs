@@ -8,16 +8,17 @@ using Pokepay.Api.Models;
 public class ExpenseService(AppDBContext db) : IExpenseService
 {
 
-    public async Task<ServiceResult<IEnumerable<ExpenseResponse>>> GetAllExpensesOfBudget(string userId, string budgetId)
+    public async Task<ServiceResult<IEnumerable<ExpenseResponse>>> GetAllExpensesOfBudget(string clerkId, string budgetId)
     {
         // TODO Not checked yet!
 
         Budget? budget = await db.Budgets
             .Include(b => b.Expenses)
-            .Include(b => b.Members)
-            .Where(b => b.Members
-                .Select(m => m.UserId)
-                .Contains(userId)
+            //.Include(b => b.Members)
+            .Where(b =>
+                b.Members
+                .Select(m => m.ClerkId)
+                .Contains(clerkId)
             )
             .FirstOrDefaultAsync(b => b.BudgetId.ToString() == budgetId);
 
@@ -30,11 +31,11 @@ public class ExpenseService(AppDBContext db) : IExpenseService
         return ServiceResult<IEnumerable<ExpenseResponse>>.Ok(expenses);
     }
 
-    public Task<ServiceResult<ExpenseResponse>> GetOneExpenseOfBudget(string userId, string budgetId, string expenseId)
+    public Task<ServiceResult<ExpenseResponse>> GetOneExpenseOfBudget(string clerkId, string budgetId, string expenseId)
     {
         throw new NotImplementedException();
     }
-    public async Task<ServiceResult<ExpenseResponse>> CreateExpense(string userId, string budgetId, CreateExpenseDto expense)
+    public async Task<ServiceResult<ExpenseResponse>> CreateExpense(string clerkId, string budgetId, CreateExpenseDto expense)
     {
         // TODO Not tested
         // TODO User validation
@@ -48,11 +49,13 @@ public class ExpenseService(AppDBContext db) : IExpenseService
 
         var newExpense = new Expense
         {
-            Name = expense.name,
-            Amount = expense.amount,
-            BudgetId = new Guid(budgetId), // TODO Guid and strings...
-            Budget = budget,
             ExpenseId = new Guid(),
+            Name = expense.Name,
+            Amount = expense.Amount,
+            BudgetId = budget.BudgetId,
+            Budget = budget,
+            Shares = expense.ExpenseShares,
+            PaidOn = expense.PaidOn ?? new DateTime()
         };
 
         db.Expenses.Add(newExpense);
@@ -65,23 +68,27 @@ public class ExpenseService(AppDBContext db) : IExpenseService
         return ServiceResult<ExpenseResponse>.Ok(response);
     }
 
-    public Task<ServiceResult<ExpenseResponse>> UpdateExpense(string userId, string budgetId, string expenseId, UpdateExpenseDto expenseDto)
+    public Task<ServiceResult<ExpenseResponse>> UpdateExpense(string clerkId, string budgetId, string expenseId, UpdateExpenseDto expenseDto)
     {
         throw new NotImplementedException();
     }
 
-    public async Task<ServiceResult<bool>> DeleteExpense(string userId, string budgetId, string expenseId)
+    public async Task<ServiceResult<bool>> DeleteExpense(string clerkId, string budgetId, string expenseId)
     {
         // TODO Guid and string...
-        var expense = await db.Expenses.FirstOrDefaultAsync(e => e.ExpenseId.ToString() == expenseId);
+        // TODO Optimize, order is probably not ideal...
+        var expense = await db.Expenses
+            .Where(e => e.BudgetId.ToString() == budgetId)
+            .Where(e => e.Budget.Members.Select(m => m.ClerkId).Contains(clerkId))
+            .FirstOrDefaultAsync(e => e.ExpenseId.ToString() == expenseId);
 
-        if (expense == null || expense.BudgetId.ToString() != budgetId)
+        if (expense == null)
         {
             return ServiceResult<bool>.NotFound("Expense not found");
         }
 
         // TODO User validation
-        if (!expense.Budget.Members.Select(m => m.UserId.ToString()).Contains(userId))
+        if (!expense.Budget.Members.Select(m => m.ClerkId.ToString()).Contains(clerkId))
         {
             ServiceResult<bool>.Unauthorized("You don't have permission to edit this budget or expense");
         }

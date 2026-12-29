@@ -6,6 +6,6 @@ namespace Pokepay.Api.Mappers;
 
 public static class MemberMappers
 {
-  public static MemberResponse ToResponse(this Member member) => new(member.UserId, member.JoinedAt);
+  public static MemberResponse ToResponse(this Member member) => new(member.ClerkId, member.JoinedAt);
 
 }

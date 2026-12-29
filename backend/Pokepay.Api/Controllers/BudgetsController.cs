@@ -49,8 +49,8 @@ public class BudgetsController(IBudgetService budgetService) : ApiControllerBase
   [HttpPut("{budgetId:guid}")]
   public async Task<ActionResult<BudgetResponse>> UpdateBudget(Guid budgetId, UpdateBudgetRequest request)
   {
-    // var userId = User.FindFirst("sub")?.Value;
-    // if (userId is null) return Unauthorized("Unauthorized request");
+    // var clerkId = User.FindFirst("sub")?.Value;
+    // if (clerkId is null) return Unauthorized("Unauthorized request");
 
     var updatedBudget = await budgetService.UpdateBudget(ClerkId, budgetId, request);
 
@@ -60,8 +60,8 @@ public class BudgetsController(IBudgetService budgetService) : ApiControllerBase
   [HttpDelete("{budgetId:guid}")]
   public async Task<ActionResult> DeleteBudget(Guid budgetId)
   {
-    // var userId = User.FindFirst("sub")?.Value;
-    // if (userId is null) return Unauthorized("Unauthorized request");
+    // var clerkId = User.FindFirst("sub")?.Value;
+    // if (clerkId is null) return Unauthorized("Unauthorized request");
 
     var result = await budgetService.DeleteBudget(ClerkId, budgetId);
 
