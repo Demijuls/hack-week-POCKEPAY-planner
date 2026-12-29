@@ -5,7 +5,7 @@ namespace Pokepay.Api.Models;
 public class Member
 {
   [Key]
-  public required string UserId { get; set; }
+  public required string ClerkId { get; set; }
   public User User { get; set; } = null!;
   public Guid BudgetId { get; set; }
   public Budget Budget { get; set; } = null!;
