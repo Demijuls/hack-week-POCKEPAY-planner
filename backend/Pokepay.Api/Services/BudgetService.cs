@@ -32,6 +32,10 @@ public class BudgetService(AppDBContext db) : IBudgetService
 
   public async Task<ServiceResult<BudgetResponse>> CreateBudget(string clerkId, CreateBudgetRequest request)
   {
+    if (!await db.Users.AnyAsync(u => u.ClerkId == clerkId))
+    {
+      db.Users.Add(new User { ClerkId = clerkId });
+    }
     var newBudget = new Budget
     {
       BudgetId = Guid.NewGuid(),
