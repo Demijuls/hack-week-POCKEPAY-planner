@@ -16,12 +16,7 @@ export const Dashboard = () => {
         Create a group or your personal budget planner, invite your friends, and
         split the expenses
       </h2>
-      <button type="button" onClick={() => console.log("Click my")}>
-        Add expense
-      </button>
-      <button type="button" onClick={() => console.log("Click group")}>
-        Create budget
-      </button>
+      <Link to="/budgets/new-budget">Add new budget</Link>
       <h4>My budgets and expenses:</h4>
       {budgets?.length === 0 ? (
         <span>You will see your budgets here</span>
