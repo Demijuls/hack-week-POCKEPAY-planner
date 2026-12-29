@@ -49,16 +49,31 @@ public class ExpenseService(AppDBContext db) : IExpenseService
             return ServiceResult<ExpenseResponse>.NotFound("Budget not found");
         }
 
+        if (expense.ExpenseShares.Count() < 1)
+        {
+            return ServiceResult<ExpenseResponse>.BadRequest("You need to add at least one expense share");
+        }
+
         var newExpense = new Expense
         {
             ExpenseId = new Guid(),
             Name = expense.Name,
             Amount = expense.Amount,
+            ClerkIdPayer = expense.ClerkIdPayer,
             BudgetId = budget.BudgetId,
             Budget = budget,
-            Shares = expense.ExpenseShares,
             PaidOn = expense.PaidOn ?? new DateTime()
         };
+
+        var expenseShares = expense.ExpenseShares.Select(
+            expShareCreateDto => new ExpenseShare
+            {
+                ClerkId = expShareCreateDto.ClerkId
+            }
+        ).ToList();
+
+        newExpense.Shares = expenseShares;
+        // TODO WIP
 
         db.Expenses.Add(newExpense);
 
