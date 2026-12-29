@@ -27,7 +27,7 @@ declare module "@tanstack/react-router" {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ClerkProvider>
+    <ClerkProvider appearance={{ variables: { borderRadius: "1.5rem" } }}>
       <QueryClientProvider client={queryClient}>
         <RouterProvider router={router} />
       </QueryClientProvider>

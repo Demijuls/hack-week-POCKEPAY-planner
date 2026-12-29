@@ -10,9 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ExpensesRouteImport } from './routes/expenses'
 import { Route as BudgetsIndexRouteImport } from './routes/budgets/index'
 import { Route as BudgetsNewBudgetRouteImport } from './routes/budgets/new-budget'
-import { Route as FriendsIndexRouteImport } from './routes/friends/index'
 import { Route as UserIndexRouteImport } from './routes/user/index'
 import { Route as BudgetsBudgetIdIndexRouteImport } from './routes/budgets/$budgetId/index'
 import { Route as BudgetsBudgetIdExpensesNewExpenseRouteImport } from './routes/budgets/$budgetId/expenses/new-expense'
@@ -20,6 +20,11 @@ import { Route as BudgetsBudgetIdExpensesNewExpenseRouteImport } from './routes/
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpensesRoute = ExpensesRouteImport.update({
+  id: '/expenses',
+  path: '/expenses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BudgetsIndexRoute = BudgetsIndexRouteImport.update({
@@ -30,11 +35,6 @@ const BudgetsIndexRoute = BudgetsIndexRouteImport.update({
 const BudgetsNewBudgetRoute = BudgetsNewBudgetRouteImport.update({
   id: '/budgets/new-budget',
   path: '/budgets/new-budget',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FriendsIndexRoute = FriendsIndexRouteImport.update({
-  id: '/friends/',
-  path: '/friends/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UserIndexRoute = UserIndexRouteImport.update({
@@ -56,18 +56,18 @@ const BudgetsBudgetIdExpensesNewExpenseRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/expenses': typeof ExpensesRoute
   '/budgets/new-budget': typeof BudgetsNewBudgetRoute
   '/budgets/': typeof BudgetsIndexRoute
-  '/friends/': typeof FriendsIndexRoute
   '/user/': typeof UserIndexRoute
   '/budgets/$budgetId/': typeof BudgetsBudgetIdIndexRoute
   '/budgets/$budgetId/expenses/new-expense': typeof BudgetsBudgetIdExpensesNewExpenseRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/expenses': typeof ExpensesRoute
   '/budgets/new-budget': typeof BudgetsNewBudgetRoute
   '/budgets': typeof BudgetsIndexRoute
-  '/friends': typeof FriendsIndexRoute
   '/user': typeof UserIndexRoute
   '/budgets/$budgetId': typeof BudgetsBudgetIdIndexRoute
   '/budgets/$budgetId/expenses/new-expense': typeof BudgetsBudgetIdExpensesNewExpenseRoute
@@ -75,9 +75,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/expenses': typeof ExpensesRoute
   '/budgets/new-budget': typeof BudgetsNewBudgetRoute
   '/budgets/': typeof BudgetsIndexRoute
-  '/friends/': typeof FriendsIndexRoute
   '/user/': typeof UserIndexRoute
   '/budgets/$budgetId/': typeof BudgetsBudgetIdIndexRoute
   '/budgets/$budgetId/expenses/new-expense': typeof BudgetsBudgetIdExpensesNewExpenseRoute
@@ -86,27 +86,27 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/expenses'
     | '/budgets/new-budget'
     | '/budgets/'
-    | '/friends/'
     | '/user/'
     | '/budgets/$budgetId/'
     | '/budgets/$budgetId/expenses/new-expense'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/expenses'
     | '/budgets/new-budget'
     | '/budgets'
-    | '/friends'
     | '/user'
     | '/budgets/$budgetId'
     | '/budgets/$budgetId/expenses/new-expense'
   id:
     | '__root__'
     | '/'
+    | '/expenses'
     | '/budgets/new-budget'
     | '/budgets/'
-    | '/friends/'
     | '/user/'
     | '/budgets/$budgetId/'
     | '/budgets/$budgetId/expenses/new-expense'
@@ -114,9 +114,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExpensesRoute: typeof ExpensesRoute
   BudgetsNewBudgetRoute: typeof BudgetsNewBudgetRoute
   BudgetsIndexRoute: typeof BudgetsIndexRoute
-  FriendsIndexRoute: typeof FriendsIndexRoute
   UserIndexRoute: typeof UserIndexRoute
   BudgetsBudgetIdIndexRoute: typeof BudgetsBudgetIdIndexRoute
   BudgetsBudgetIdExpensesNewExpenseRoute: typeof BudgetsBudgetIdExpensesNewExpenseRoute
@@ -131,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/expenses': {
+      id: '/expenses'
+      path: '/expenses'
+      fullPath: '/expenses'
+      preLoaderRoute: typeof ExpensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/budgets/': {
       id: '/budgets/'
       path: '/budgets'
@@ -143,13 +150,6 @@ declare module '@tanstack/react-router' {
       path: '/budgets/new-budget'
       fullPath: '/budgets/new-budget'
       preLoaderRoute: typeof BudgetsNewBudgetRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/friends/': {
-      id: '/friends/'
-      path: '/friends'
-      fullPath: '/friends/'
-      preLoaderRoute: typeof FriendsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/user/': {
@@ -178,9 +178,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExpensesRoute: ExpensesRoute,
   BudgetsNewBudgetRoute: BudgetsNewBudgetRoute,
   BudgetsIndexRoute: BudgetsIndexRoute,
-  FriendsIndexRoute: FriendsIndexRoute,
   UserIndexRoute: UserIndexRoute,
   BudgetsBudgetIdIndexRoute: BudgetsBudgetIdIndexRoute,
   BudgetsBudgetIdExpensesNewExpenseRoute:
