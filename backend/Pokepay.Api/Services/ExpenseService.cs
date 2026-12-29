@@ -11,6 +11,8 @@ public class ExpenseService(AppDBContext db) : IExpenseService
     public async Task<ServiceResult<IEnumerable<ExpenseResponse>>> GetAllExpensesOfBudget(string clerkId, string budgetId)
     {
         // TODO Not checked yet!
+        //TODO add check if an expense is only for one user, filter it out
+        //TODO add endpoint for all expenses that are only for the loged in user, filter them out, show separately (reachable by "my expenses")
 
         Budget? budget = await db.Budgets
             .Include(b => b.Expenses)

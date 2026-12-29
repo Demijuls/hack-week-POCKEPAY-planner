@@ -5,7 +5,7 @@ namespace Pokepay.Api.Dtos;
 public class UpdateBudgetRequest()
 {
   [Required, StringLength(200)]
-  public string Name { get; set; }
+  public required string Name { get; set; }
 
   [StringLength(500)]
   public string? Description { get; set; }
