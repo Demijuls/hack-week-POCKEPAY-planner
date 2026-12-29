@@ -1,4 +1,9 @@
-import type { Budget, CreateBudgetDTO } from "../types/types";
+import type {
+  Budget,
+  UpdateBudgetRequest,
+  CreateExpenseRequest,
+  Expense,
+} from "../types/types";
 
 export const baseUrl = import.meta.env.VITE_API_URL;
 
@@ -88,7 +93,7 @@ export const createBudget = ({
   data,
 }: {
   token?: string;
-  data: CreateBudgetDTO;
+  data: UpdateBudgetRequest;
 }) => post<Budget>({ data, token, path: `${budgetsPath}` });
 
 export const updateBudget = ({
@@ -97,7 +102,7 @@ export const updateBudget = ({
   id,
 }: {
   token?: string;
-  data: CreateBudgetDTO;
+  data: UpdateBudgetRequest;
   id: string;
 }) => put<Budget>({ data, token, path: `${budgetsPath}/${id}` });
 
@@ -106,3 +111,28 @@ export const deleteBudget = ({ token, id }: { token?: string; id: string }) =>
 
 export const getCurrencies = ({ token }: { token?: string }) =>
   get<string[]>({ token, path: "/currencies" });
+
+//
+// Expenses
+export const getBudgetExpenses = ({
+  token,
+  budgetId,
+}: {
+  token?: string;
+  budgetId: string;
+}) => get<Expense[]>({ token, path: `${budgetsPath}/${budgetId}/expenses` });
+
+export const createExpense = ({
+  token,
+  budgetId,
+  data,
+}: {
+  token?: string;
+  budgetId: string;
+  data: CreateExpenseRequest;
+}) =>
+  post<Expense, CreateExpenseRequest>({
+    token,
+    data,
+    path: `${budgetsPath}/${budgetId}/expenses`,
+  });
