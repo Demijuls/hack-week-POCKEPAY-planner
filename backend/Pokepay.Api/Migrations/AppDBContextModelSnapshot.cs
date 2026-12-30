@@ -137,6 +137,28 @@ namespace Pokepay.Api.Migrations
                     b.ToTable("ExpenseShares", (string)null);
                 });
 
+            modelBuilder.Entity("Pokepay.Api.Models.Invitation", b =>
+                {
+                    b.Property<Guid>("InvitationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("BudgetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("InvitedByClerkId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("InvitationId");
+
+                    b.HasIndex("BudgetId");
+
+                    b.HasIndex("InvitedByClerkId");
+
+                    b.ToTable("Invitations", (string)null);
+                });
+
             modelBuilder.Entity("Pokepay.Api.Models.Member", b =>
                 {
                     b.Property<string>("ClerkId")
@@ -216,6 +238,25 @@ namespace Pokepay.Api.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Pokepay.Api.Models.Invitation", b =>
+                {
+                    b.HasOne("Pokepay.Api.Models.Budget", "Budget")
+                        .WithMany("Invitations")
+                        .HasForeignKey("BudgetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Pokepay.Api.Models.User", "InvitedByUser")
+                        .WithMany()
+                        .HasForeignKey("InvitedByClerkId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Budget");
+
+                    b.Navigation("InvitedByUser");
+                });
+
             modelBuilder.Entity("Pokepay.Api.Models.Member", b =>
                 {
                     b.HasOne("Pokepay.Api.Models.Budget", "Budget")
@@ -238,6 +279,8 @@ namespace Pokepay.Api.Migrations
             modelBuilder.Entity("Pokepay.Api.Models.Budget", b =>
                 {
                     b.Navigation("Expenses");
+
+                    b.Navigation("Invitations");
 
                     b.Navigation("Members");
                 });

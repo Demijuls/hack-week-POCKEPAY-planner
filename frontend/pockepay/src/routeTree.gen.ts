@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExpensesRouteImport } from './routes/expenses'
 import { Route as BudgetsIndexRouteImport } from './routes/budgets/index'
 import { Route as BudgetsNewBudgetRouteImport } from './routes/budgets/new-budget'
+import { Route as InviteInvitationIdRouteImport } from './routes/invite.$invitationId'
 import { Route as UserIndexRouteImport } from './routes/user/index'
 import { Route as BudgetsBudgetIdIndexRouteImport } from './routes/budgets/$budgetId/index'
 import { Route as BudgetsBudgetIdExpensesNewExpenseRouteImport } from './routes/budgets/$budgetId/expenses/new-expense'
@@ -36,6 +37,11 @@ const BudgetsIndexRoute = BudgetsIndexRouteImport.update({
 const BudgetsNewBudgetRoute = BudgetsNewBudgetRouteImport.update({
   id: '/budgets/new-budget',
   path: '/budgets/new-budget',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteInvitationIdRoute = InviteInvitationIdRouteImport.update({
+  id: '/invite/$invitationId',
+  path: '/invite/$invitationId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UserIndexRoute = UserIndexRouteImport.update({
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/expenses': typeof ExpensesRoute
   '/budgets/new-budget': typeof BudgetsNewBudgetRoute
+  '/invite/$invitationId': typeof InviteInvitationIdRoute
   '/budgets/': typeof BudgetsIndexRoute
   '/user/': typeof UserIndexRoute
   '/budgets/$budgetId/': typeof BudgetsBudgetIdIndexRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/expenses': typeof ExpensesRoute
   '/budgets/new-budget': typeof BudgetsNewBudgetRoute
+  '/invite/$invitationId': typeof InviteInvitationIdRoute
   '/budgets': typeof BudgetsIndexRoute
   '/user': typeof UserIndexRoute
   '/budgets/$budgetId': typeof BudgetsBudgetIdIndexRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/expenses': typeof ExpensesRoute
   '/budgets/new-budget': typeof BudgetsNewBudgetRoute
+  '/invite/$invitationId': typeof InviteInvitationIdRoute
   '/budgets/': typeof BudgetsIndexRoute
   '/user/': typeof UserIndexRoute
   '/budgets/$budgetId/': typeof BudgetsBudgetIdIndexRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/'
     | '/expenses'
     | '/budgets/new-budget'
+    | '/invite/$invitationId'
     | '/budgets/'
     | '/user/'
     | '/budgets/$budgetId/'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/'
     | '/expenses'
     | '/budgets/new-budget'
+    | '/invite/$invitationId'
     | '/budgets'
     | '/user'
     | '/budgets/$budgetId'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/'
     | '/expenses'
     | '/budgets/new-budget'
+    | '/invite/$invitationId'
     | '/budgets/'
     | '/user/'
     | '/budgets/$budgetId/'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ExpensesRoute: typeof ExpensesRoute
   BudgetsNewBudgetRoute: typeof BudgetsNewBudgetRoute
+  InviteInvitationIdRoute: typeof InviteInvitationIdRoute
   BudgetsIndexRoute: typeof BudgetsIndexRoute
   UserIndexRoute: typeof UserIndexRoute
   BudgetsBudgetIdIndexRoute: typeof BudgetsBudgetIdIndexRoute
@@ -166,6 +179,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BudgetsNewBudgetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invite/$invitationId': {
+      id: '/invite/$invitationId'
+      path: '/invite/$invitationId'
+      fullPath: '/invite/$invitationId'
+      preLoaderRoute: typeof InviteInvitationIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/user/': {
       id: '/user/'
       path: '/user'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ExpensesRoute: ExpensesRoute,
   BudgetsNewBudgetRoute: BudgetsNewBudgetRoute,
+  InviteInvitationIdRoute: InviteInvitationIdRoute,
   BudgetsIndexRoute: BudgetsIndexRoute,
   UserIndexRoute: UserIndexRoute,
   BudgetsBudgetIdIndexRoute: BudgetsBudgetIdIndexRoute,

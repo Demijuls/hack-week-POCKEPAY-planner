@@ -23,6 +23,7 @@ import { formatMoney } from "@/lib/format";
 import { ownerFilterOptions, type OwnerFilter } from "@/lib/filters";
 import { FilterToggle } from "@/components/FilterToggle";
 import { ExpenseList } from "@/components/ExpenseList";
+import { useCreateInvitation } from "@/hooks/useInvitation";
 
 const Stat = ({
   label,
@@ -60,6 +61,7 @@ export const BudgetDetailPage = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [inviteLink, setInviteLink] = useState<string | null>(null);
   const [expenseFilter, setExpenseFilter] = useState<OwnerFilter>("all");
+  const createInvitation = useCreateInvitation();
 
   if (isPending) return <p>Loading...</p>;
   if (isError) return <p>Error: {error.message}</p>;
@@ -69,9 +71,12 @@ export const BudgetDetailPage = () => {
   // const isOwner = data.ownerId === userId;
   const currency = data.currency ?? "EUR";
 
-  const createInvite = () => {
-    setInviteLink(`${window.location.origin}/invite/${crypto.randomUUID()}`);
-  };
+  const createInvite = () =>
+    createInvitation.mutate(budgetId, {
+      onSuccess: (inv) =>
+        setInviteLink(`${window.location.origin}/invite/${inv.invitationId}`),
+      onError: (err) => toast.error(err.message),
+    });
 
   return (
     <div className="space-y-8">
@@ -117,6 +122,7 @@ export const BudgetDetailPage = () => {
               type="button"
               className={btnSecondary}
               onClick={createInvite}
+              disabled={createInvitation.isPending}
             >
               Add member
             </Button>

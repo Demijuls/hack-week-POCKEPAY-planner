@@ -1,5 +1,3 @@
-using System.Globalization;
-
 namespace Pokepay.Api.Models;
 
 public class Expense
@@ -17,10 +15,5 @@ public class Expense
   public bool IsPersonal { get; set; } //to filter out all expenses marked only for one user from group budgets
   public DateTimeOffset CreatedAt { get; set; } = new DateTimeOffset(DateTime.UtcNow);
   public DateTimeOffset? UpdatedAt { get; set; }
-
-  // public required string Currency { get; set; }
-  // public List<ExpenseShare> Shares { get; set; } = [];
-  // public DateOnly PaidOn { get; set; } = new DateOnly();
-  // public DateTimeOffset CreatedAt { get; set; } = new DateTimeOffset(DateTime.UtcNow);
 }
 

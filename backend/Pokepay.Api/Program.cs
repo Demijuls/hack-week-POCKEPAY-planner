@@ -26,6 +26,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<IBudgetService, BudgetService>();
 builder.Services.AddScoped<IExpenseService, ExpenseService>();
+builder.Services.AddScoped<IInvitationService, InvitationService>();
 
 
 var useInMemory = builder.Configuration.GetValue<bool>("UseInMemoryDb");

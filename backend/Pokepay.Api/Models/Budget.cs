@@ -14,6 +14,8 @@ public class Budget
   public List<Expense> Expenses { get; set; } = [];
   public List<Member> Members { get; set; } = [];
 
+  public List<Invitation> Invitations { get; set; } = [];
+
   public DateTimeOffset CreatedAt { get; set; } = new DateTimeOffset(DateTime.UtcNow);
   public DateTimeOffset? UpdatedAt { get; set; }
 }

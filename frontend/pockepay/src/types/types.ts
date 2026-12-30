@@ -59,3 +59,12 @@ export type CreateExpenseRequest = {
   clerkIdPayer: string;
   expenseShares: { clerkId: string }[];
 };
+
+export type Invitation = {
+  invitationId: string;
+  budgetId: string;
+  budgetName: string;
+  invitedBy: string;
+};
+
+export type expenseShare = { clerkId: string; owedAmount?: number }[];

@@ -3,6 +3,7 @@ import type {
   UpdateBudgetRequest,
   CreateExpenseRequest,
   Expense,
+  Invitation,
 } from "../types/types";
 
 export const baseUrl = import.meta.env.VITE_API_URL;
@@ -163,3 +164,33 @@ export const deleteExpense = ({
   budgetId: string;
   expenseId: string;
 }) => del({ token, path: `${budgetsPath}/${budgetId}/expenses/${expenseId}` });
+
+// Invitations
+export const getInvitation = ({
+  token,
+  invitationId,
+}: {
+  token?: string;
+  invitationId: string;
+}) => get<Invitation>({ token, path: `/invite/${invitationId}` });
+
+export const acceptInvitation = ({
+  token,
+  invitationId,
+}: {
+  token?: string;
+  invitationId: string;
+}) => post<Invitation>({ data: {}, token, path: `/invite/${invitationId}` });
+
+export const createInvitation = ({
+  token,
+  budgetId,
+}: {
+  token?: string;
+  budgetId: string;
+}) =>
+  post<Invitation>({
+    data: {},
+    token,
+    path: `${budgetsPath}/${budgetId}/invite`,
+  });

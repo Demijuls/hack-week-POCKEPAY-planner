@@ -5,7 +5,7 @@ import { ExpenseList } from "@/components/ExpenseList";
 import { FilterToggle } from "@/components/FilterToggle";
 import { ownerFilterOptions, type OwnerFilter } from "@/lib/filters";
 
-export const Expenses = () => {
+export const ExpensesPage = () => {
   const { data: budgets, isPending, isError, error } = useBudgets();
   const [filter, setFilter] = useState<OwnerFilter>("all");
 

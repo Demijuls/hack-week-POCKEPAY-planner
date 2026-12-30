@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+namespace Pokepay.Api.Dtos.Expenses;
 
 public class CreateExpenseShareAsPartOfExpenseDto
 {

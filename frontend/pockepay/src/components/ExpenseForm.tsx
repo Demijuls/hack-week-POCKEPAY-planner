@@ -5,7 +5,6 @@ import { Label } from "@/components/ui/label";
 import { btnPrimary, btnSecondary } from "@/lib/buttons";
 import type { Expense, CreateExpenseRequest } from "@/types/types";
 
-// const field = "h-11 rounded-full border-input bg-field px-5 text-base";
 const selectField =
   "h-11 w-full rounded-4xl border border-input bg-card px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
@@ -35,7 +34,7 @@ export const ExpenseForm = ({
   onCancel,
 }: Props) => {
   const [name, setName] = useState(initial?.name ?? "");
-  const [amount, setAmount] = useState("");
+  const [amount, setAmount] = useState(initial ? String(initial.amount) : "");
   const [paidOn, setPaidOn] = useState(
     () =>
       initial?.paidOn.slice(0, 10) ?? new Date().toLocaleDateString("en-CA"),
@@ -45,6 +44,16 @@ export const ExpenseForm = ({
     initial ? initial.shares.map((s) => s.clerkId) : memberIds,
   );
   const [formError, setFormError] = useState<string | null>(null);
+  const [custom, setCustom] = useState(false);
+  const [owed, setOwed] = useState<Record<string, string>>({});
+
+  const parse = (v: string) => Number(v.replace(",", ".")) || 0;
+  const total = parse(amount);
+  const assigned = splitWith.reduce(
+    (sum, id) => sum + parse(owed[id] ?? ""),
+    0,
+  );
+  const remaining = Math.round((total - assigned) * 100) / 100;
 
   // members have no display names yet, only Clerk ids
   const memberLabel = (id: string, index: number) =>
@@ -69,6 +78,10 @@ export const ExpenseForm = ({
     }
     if (splitWith.length === 0) {
       setFormError("Pick at least one person to split with");
+      if (custom && remaining !== 0) {
+        setFormError("Custom amounts must add up to the total");
+        return;
+      }
       return;
     }
 
@@ -78,7 +91,10 @@ export const ExpenseForm = ({
       amount: value,
       paidOn,
       clerkIdPayer: payer,
-      expenseShares: splitWith.map((clerkId) => ({ clerkId })),
+      expenseShares: splitWith.map((clerkId) => ({
+        clerkId,
+        ...(custom ? { owedAmount: parse(owed[clerkId] ?? "") } : {}),
+      })),
     });
   };
 
@@ -156,6 +172,44 @@ export const ExpenseForm = ({
           </label>
         ))}
       </fieldset>
+
+      <label className="flex items-center gap-2 text-base">
+        <input
+          type="checkbox"
+          className="accent-primary"
+          checked={custom}
+          onChange={(e) => setCustom(e.target.checked)}
+        />
+        Custom amounts
+      </label>
+
+      {custom &&
+        splitWith.map((id) => (
+          <div key={id} className="flex items-center gap-3">
+            <span className="flex-1">
+              {id === currentUserId
+                ? "You"
+                : `Member ${memberIds.indexOf(id) + 1}`}
+            </span>
+            <Input
+              className="h-11 w-32"
+              inputMode="decimal"
+              aria-label={`Amount for ${id}`}
+              value={owed[id] ?? ""}
+              onChange={(e) => setOwed({ ...owed, [id]: e.target.value })}
+            />
+          </div>
+        ))}
+
+      {custom && (
+        <p
+          className={
+            remaining === 0 ? "text-sm" : "text-sm font-medium text-sauce"
+          }
+        >
+          {remaining === 0 ? "All assigned" : `Left to assign: ${remaining}`}
+        </p>
+      )}
 
       {shownError && (
         <p role="alert" className="text-sm font-medium text-sauce">
