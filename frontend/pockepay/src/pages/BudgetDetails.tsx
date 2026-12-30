@@ -137,7 +137,7 @@ export const BudgetDetailPage = () => {
                 id="invite"
                 aria-label="Invite link"
                 onFocus={(e) => e.target.select()}
-                className="h-11 w-full rounded-full border border-input bg-field px-5 text-base"
+                className="h-11 w-full rounded-full border border-input bg-field px-5 text-background"
               />
               <Button
                 type="button"

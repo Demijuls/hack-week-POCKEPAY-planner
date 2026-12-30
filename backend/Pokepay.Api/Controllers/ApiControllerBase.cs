@@ -17,8 +17,6 @@ public abstract class ApiControllerBase : ControllerBase
   {
     if (result.Success)
     {
-      //if (result.Data == null)return NoContent();
-      //return Ok(result.Data);
       return result.HasData ? Ok(result.Data) : NoContent();
     }
     var errorPayload = new { errors = new { body = new[] { result.Error } } };
