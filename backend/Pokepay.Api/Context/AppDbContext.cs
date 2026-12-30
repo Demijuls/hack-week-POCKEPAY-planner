@@ -10,6 +10,7 @@ public class AppDBContext(DbContextOptions<AppDBContext> options) : DbContext(op
   public DbSet<Expense> Expenses => Set<Expense>();
   public DbSet<User> Users => Set<User>();
   public DbSet<Member> Members => Set<Member>();
+  public DbSet<Invitation> Invitations => Set<Invitation>();
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
   {
@@ -85,6 +86,23 @@ public class AppDBContext(DbContextOptions<AppDBContext> options) : DbContext(op
         .IsRequired().OnDelete(DeleteBehavior.Restrict);
 
       expShare.Property(e => e.PaidAmount).HasPrecision(18, 2);
+    });
+
+    modelBuilder.Entity<Invitation>(invitation =>
+    {
+      invitation.ToTable("Invitations");
+
+      invitation.HasOne(i => i.Budget)
+        .WithMany(b => b.Invitations)
+        .HasForeignKey(b => b.BudgetId)
+        .IsRequired()
+        .OnDelete(DeleteBehavior.Cascade);
+
+      invitation.HasOne(i => i.InvitedByUser)
+        .WithMany()
+        .HasForeignKey(i => i.InvitedByClerkId)
+        .IsRequired()
+        .OnDelete(DeleteBehavior.Cascade);
     });
   }
 }

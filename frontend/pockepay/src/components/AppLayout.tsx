@@ -13,7 +13,7 @@ export const AppLayout = () => (
 
     <nav
       aria-label="Main"
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] mx-auto max-w-md rounded-full bg-foreground p-1.5 shadow-lg"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] mx-auto max-w-md rounded-full text-foreground bg-primary p-1.5 shadow-lg"
     >
       <div className="flex gap-1">
         <Link to="/" activeOptions={{ exact: true }} className={tab}>

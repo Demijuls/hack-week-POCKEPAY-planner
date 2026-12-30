@@ -5,15 +5,15 @@ namespace Pokepay.Api.Dtos.Expenses;
 // TODO Make more complete
 public record ExpenseResponse
 (
-    string ExpenseId,
-    string BudgetId,
+    Guid ExpenseId,
+    Guid BudgetId,
     string Name,
     decimal Amount,
     string ClerkIdPayer,
-    List<ExpenseShare> Shares,
     bool IsPayment,
     bool IsPersonal,
     DateTime PaidOn,
     DateTimeOffset CreatedAt,
-    DateTimeOffset? UpdatedAt
+    DateTimeOffset? UpdatedAt,
+    List<ExpenseShareResponse> Shares
  );

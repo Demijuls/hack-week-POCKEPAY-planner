@@ -59,7 +59,7 @@ public class BudgetService(AppDBContext db) : IBudgetService
     if (request.PlannedAmount is < 0)
       return ServiceResult<BudgetResponse?>.BadRequest("Planned amount can't be negative");
 
-    var budget = await db.Budgets.Include(b => b.Members).Include(b => b.Expenses).FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.OwnerId == clerkId);
+    var budget = await db.Budgets.Include(b => b.Members).Include(b => b.Expenses).FirstOrDefaultAsync(b => b.BudgetId == budgetId && b.Members.Any(m => m.ClerkId == clerkId));
 
     if (budget == null) return ServiceResult<BudgetResponse?>.NotFound("Budget not found");
 
