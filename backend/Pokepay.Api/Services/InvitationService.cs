@@ -62,6 +62,12 @@ public class InvitationService(AppDBContext db) : IInvitationService
 
         var budget = invitation.Budget;
 
+        // TODO Copied from BudgetService, duplicated code and messy solution
+        if (!await db.Users.AnyAsync(u => u.ClerkId == clerkId))
+        {
+            db.Users.Add(new User { ClerkId = clerkId });
+        }
+
         budget.Members.Add(new Member { ClerkId = clerkId });
 
         await db.SaveChangesAsync();

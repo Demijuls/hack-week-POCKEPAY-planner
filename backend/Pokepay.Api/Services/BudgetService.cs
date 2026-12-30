@@ -30,6 +30,7 @@ public class BudgetService(AppDBContext db) : IBudgetService
 
   public async Task<ServiceResult<BudgetResponse>> CreateBudget(string clerkId, CreateBudgetRequest request)
   {
+    // TODO Copied to BudgetService, duplicated code and messy solution
     if (!await db.Users.AnyAsync(u => u.ClerkId == clerkId))
     {
       db.Users.Add(new User { ClerkId = clerkId });
