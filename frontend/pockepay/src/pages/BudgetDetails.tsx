@@ -3,7 +3,8 @@ import { useBudget } from "../hooks/useBudget";
 import { useState } from "react";
 import { useBudgetMutations } from "../hooks/useBudgetMutations";
 import { EditBudget } from "../components/EditBudget";
-import { btnPrimary } from "@/lib/buttons";
+import { btnPrimary, btnSecondary } from "@/lib/buttons";
+import { X } from "lucide-react";
 // import { useAuth } from "@clerk/react";
 import { toast } from "sonner";
 import {
@@ -99,9 +100,27 @@ export const BudgetDetailPage = () => {
             Add expense
           </Button>
 
-          <Button type="button" className={secondaryBtn} onClick={createInvite}>
+          {/* <Button type="button" className={secondaryBtn} onClick={createInvite}>
             Add member
-          </Button>
+          </Button> */}
+          {inviteLink ? (
+            <Button
+              type="button"
+              className={`${btnSecondary} w-12 px-0`}
+              aria-label="Close invitation"
+              onClick={() => setInviteLink(null)}
+            >
+              <X aria-hidden className="size-5" />
+            </Button>
+          ) : (
+            <Button
+              type="button"
+              className={btnSecondary}
+              onClick={createInvite}
+            >
+              Add member
+            </Button>
+          )}
 
           {inviteLink && (
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -124,6 +143,13 @@ export const BudgetDetailPage = () => {
               >
                 Copy link
               </Button>
+              {/* <Button
+                type="button"
+                className={btnSecondary}
+                onClick={() => setInviteLink(null)}
+              >
+                Close
+              </Button> */}
             </div>
           )}
 
@@ -132,13 +158,13 @@ export const BudgetDetailPage = () => {
               big
               className="col-span-2"
               label="Total spent"
-              value={formatMoney(data.spentAmount)}
+              value={formatMoney(data.spentAmount, currency)}
             />
             <Stat
               label="Planned"
               value={
                 data.plannedAmount != null
-                  ? formatMoney(data.plannedAmount)
+                  ? formatMoney(data.plannedAmount, currency)
                   : "—"
               }
             />

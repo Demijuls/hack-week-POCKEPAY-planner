@@ -29,7 +29,7 @@ export const ExpenseList = ({ budgetId, currency, filter }: Props) => {
 
   if (visible.length === 0) {
     return (
-      <p className="rounded-3xl border border-dashed p-6 text-center text-muted-foreground">
+      <p className="rounded-xl border border-dashed p-6 text-center text-muted-foreground">
         {filter === "mine" ? "No expenses involving you" : "No expenses yet"}
       </p>
     );

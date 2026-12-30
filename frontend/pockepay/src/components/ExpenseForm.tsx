@@ -2,12 +2,12 @@ import { useState, type SyntheticEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { btnPrimary } from "@/lib/buttons";
-import type { CreateExpenseRequest } from "@/types/types";
+import { btnPrimary, btnSecondary } from "@/lib/buttons";
+import type { Expense, CreateExpenseRequest } from "@/types/types";
 
-const field = "h-11 rounded-full border-input bg-field px-5 text-base";
+// const field = "h-11 rounded-full border-input bg-field px-5 text-base";
 const selectField =
-  "h-11 w-full rounded-full border border-input bg-field px-5 text-base";
+  "h-11 w-full rounded-4xl border border-input bg-card px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 type Props = {
   memberIds: string[];
@@ -15,6 +15,9 @@ type Props = {
   currency: string;
   isPending: boolean;
   error?: string;
+  initial?: Expense;
+  submitLabel?: string;
+  pendingLabel?: string;
   onSubmit: (values: CreateExpenseRequest) => void;
   onCancel: () => void;
 };
@@ -25,16 +28,22 @@ export const ExpenseForm = ({
   currency,
   isPending,
   error,
+  initial,
+  submitLabel = "Add expense",
+  pendingLabel = "Adding…",
   onSubmit,
   onCancel,
 }: Props) => {
-  const [name, setName] = useState("");
+  const [name, setName] = useState(initial?.name ?? "");
   const [amount, setAmount] = useState("");
-  const [paidOn, setPaidOn] = useState(() =>
-    new Date().toLocaleDateString("en-CA"),
-  ); // YYYY-MM-DD, local time
-  const [payer, setPayer] = useState(currentUserId);
-  const [splitWith, setSplitWith] = useState<string[]>(memberIds);
+  const [paidOn, setPaidOn] = useState(
+    () =>
+      initial?.paidOn.slice(0, 10) ?? new Date().toLocaleDateString("en-CA"),
+  ); // YYYY-MM-DD
+  const [payer, setPayer] = useState(initial?.clerkIdPayer ?? currentUserId);
+  const [splitWith, setSplitWith] = useState<string[]>(
+    initial ? initial.shares.map((s) => s.clerkId) : memberIds,
+  );
   const [formError, setFormError] = useState<string | null>(null);
 
   // members have no display names yet, only Clerk ids
@@ -81,7 +90,7 @@ export const ExpenseForm = ({
         <Label htmlFor="name">Name</Label>
         <Input
           id="name"
-          className={field}
+          className="h-11"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
@@ -91,7 +100,7 @@ export const ExpenseForm = ({
         <Label htmlFor="amount">Amount ({currency})</Label>
         <Input
           id="amount"
-          className={field}
+          className="h-11"
           inputMode="decimal"
           autoComplete="off"
           placeholder="0.00"
@@ -105,7 +114,7 @@ export const ExpenseForm = ({
         <Input
           id="paidOn"
           type="date"
-          className={field}
+          className="h-11"
           value={paidOn}
           onChange={(e) => setPaidOn(e.target.value)}
         />
@@ -127,7 +136,10 @@ export const ExpenseForm = ({
         </select>
       </div>
 
-      <fieldset className="space-y-2">
+      <fieldset
+        disabled={isPending}
+        className="m-0 min-w-0 space-y-5 border-0 p-0"
+      >
         <legend className="text-sm font-medium">Split between</legend>
         {memberIds.map((id, i) => (
           <label
@@ -136,7 +148,7 @@ export const ExpenseForm = ({
           >
             <input
               type="checkbox"
-              className="size-5 accent-foreground"
+              className="size-5 accent-primary"
               checked={splitWith.includes(id)}
               onChange={() => toggle(id)}
             />
@@ -146,20 +158,16 @@ export const ExpenseForm = ({
       </fieldset>
 
       {shownError && (
-        <p role="alert" className="text-sm text-sauce">
+        <p role="alert" className="text-sm font-medium text-sauce">
           {shownError}
         </p>
       )}
 
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <Button type="submit" disabled={isPending} className={btnPrimary}>
-          {isPending ? "Adding…" : "Add expense"}
+      <div className="flex flex-col gap-3 sm:flex-row-reverse">
+        <Button type="submit" className={btnPrimary}>
+          {isPending ? pendingLabel : submitLabel}
         </Button>
-        <Button
-          type="button"
-          onClick={onCancel}
-          className={`${btnPrimary} border-0 bg-ketchup/15 text-sauce hover:bg-ketchup/25 hover:text-sauce`}
-        >
+        <Button type="button" className={btnSecondary} onClick={onCancel}>
           Cancel
         </Button>
       </div>
