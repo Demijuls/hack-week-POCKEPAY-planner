@@ -47,7 +47,7 @@ public class ExpenseService(AppDBContext db) : IExpenseService
         if (error is not null) return ServiceResult<ExpenseResponse>.BadRequest(error);
 
         var amount = RoundMoney(dto.Amount);
-        var shares = BuildShares(amount, payer, splitWith);
+        var shares = BuildEqualShares(amount, payer, splitWith);
 
         var newExpense = new Expense
         {
@@ -82,7 +82,7 @@ public class ExpenseService(AppDBContext db) : IExpenseService
         if (error is not null) return ServiceResult<ExpenseResponse>.BadRequest(error);
 
         var amount = RoundMoney(dto.Amount);
-        var shares = BuildShares(amount, payer, splitWith);
+        var shares = BuildEqualShares(amount, payer, splitWith);
 
         expense.Name = dto.Name.Trim();
         expense.Amount = amount;
@@ -140,7 +140,7 @@ public class ExpenseService(AppDBContext db) : IExpenseService
     private static decimal RoundMoney(decimal amount) =>
       decimal.Round(amount, 2, MidpointRounding.AwayFromZero);
 
-    private static List<ExpenseShare> BuildShares(decimal amount, string payer, IReadOnlyCollection<string> splitWith)
+    private static List<ExpenseShare> BuildEqualShares(decimal amount, string payer, IReadOnlyCollection<string> splitWith)
     {
         // work in cents so the shares always add up to the exact amount
         var cents = (long)(amount * 100);
@@ -157,6 +157,25 @@ public class ExpenseService(AppDBContext db) : IExpenseService
         // payer paid but isn't part of the split: still needs a row to hold what they paid
         if (!splitWith.Contains(payer))
             shares.Add(new ExpenseShare { ClerkId = payer, OwedAmount = 0m, PaidAmount = amount });
+
+        return shares;
+    }
+
+    public static List<ExpenseShare> BuildShares(
+    decimal amount, string payer, IReadOnlyList<ExpenseShareInput> splitWith)
+    {
+        if (splitWith.All(s => s.OwedAmount is null))
+            return BuildEqualShares(amount, payer, splitWith.Select(s => s.ClerkId).ToList());
+
+        var shares = splitWith
+            .Select(s => new ExpenseShare { ClerkId = s.ClerkId, OwedAmount = RoundMoney(s.OwedAmount!.Value) })
+            .ToList();
+
+        var payerShare = shares.FirstOrDefault(s => s.ClerkId == payer);
+        if (payerShare is null)
+            shares.Add(new ExpenseShare { ClerkId = payer, OwedAmount = 0, PaidAmount = RoundMoney(amount) });
+        else
+            payerShare.PaidAmount = RoundMoney(amount);
 
         return shares;
     }

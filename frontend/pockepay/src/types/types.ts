@@ -66,3 +66,5 @@ export type Invitation = {
   budgetName: string;
   invitedBy: string;
 };
+
+export type expenseShare = { clerkId: string; owedAmount?: number }[];
