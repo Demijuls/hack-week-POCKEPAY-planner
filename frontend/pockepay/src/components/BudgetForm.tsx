@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { Budget } from "../types/types";
 import { CURRENCIES } from "@/lib/currencies";
+import { btnSecondary } from "@/lib/buttons";
 
 export type BudgetFormValues = {
   name: string;
@@ -110,7 +111,7 @@ export const BudgetForm = ({
               id="currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="h-11 w-full rounded-md border border-input bg-card px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-11 w-full rounded-4xl border border-input bg-card px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {CURRENCIES.map((c) => (
                 <option key={c} value={c}>
@@ -131,7 +132,7 @@ export const BudgetForm = ({
           <Button type="submit" className="h-11 text-base">
             {isPending ? pendingLabel : submitLabel}
           </Button>
-          <Button type="button" className="h-11 text-base" onClick={onCancel}>
+          <Button type="button" className={btnSecondary} onClick={onCancel}>
             Cancel
           </Button>
         </div>

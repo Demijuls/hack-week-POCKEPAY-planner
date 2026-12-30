@@ -136,3 +136,30 @@ export const createExpense = ({
     data,
     path: `${budgetsPath}/${budgetId}/expenses`,
   });
+
+export const updateExpense = ({
+  token,
+  budgetId,
+  expenseId,
+  data,
+}: {
+  token?: string;
+  budgetId: string;
+  expenseId: string;
+  data: CreateExpenseRequest;
+}) =>
+  put<Expense, CreateExpenseRequest>({
+    token,
+    data,
+    path: `${budgetsPath}/${budgetId}/expenses/${expenseId}`,
+  });
+
+export const deleteExpense = ({
+  token,
+  budgetId,
+  expenseId,
+}: {
+  token?: string;
+  budgetId: string;
+  expenseId: string;
+}) => del({ token, path: `${budgetsPath}/${budgetId}/expenses/${expenseId}` });

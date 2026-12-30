@@ -36,11 +36,11 @@ export const Dashboard = () => {
         </div>
       </section> */}
       <Button
-        className={btnPrimary}
         nativeButton={false}
         render={<Link to="/budgets/new-budget" />}
+        className={`${btnPrimary} w-full sm:w-auto sm:px-8`}
       >
-        <Link to="/budgets/new-budget">Add budget</Link>
+        Add new budget
       </Button>
 
       <section aria-labelledby="budgets-heading" className="space-y-3">
