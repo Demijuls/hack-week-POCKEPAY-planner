@@ -18,4 +18,6 @@ public class CreateExpenseDto
     public List<CreateExpenseShareAsPartOfExpenseDto> ExpenseShares { get; set; } = null!;
 
     public DateTime? PaidOn { get; set; }
+
+    List<ExpenseShareInput> SharesParts { get; set; }
 };
