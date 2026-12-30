@@ -32,12 +32,6 @@ export type Member = {
   joinedAt: string;
 };
 
-export type ExpenseShare = {
-  ExpenseShareId: string; // match whatever the API actually sends
-  paidAmount: number;
-  owedAmount: number;
-};
-
 export type Expense = {
   expenseId: string;
   budgetId: string;
@@ -48,4 +42,20 @@ export type Expense = {
   paidOn: string;
   createdAt: string;
   shares: ExpenseShare[];
+  clerkIdPayer: string;
+};
+
+export type ExpenseShare = {
+  expenseShareId: string;
+  clerkId: string;
+  paidAmount: number;
+  owedAmount: number;
+};
+
+export type CreateExpenseRequest = {
+  name: string;
+  amount: number;
+  paidOn: string; // "YYYY-MM-DD"
+  clerkIdPayer: string;
+  expenseShares: { clerkId: string }[];
 };

@@ -19,6 +19,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatMoney } from "@/lib/format";
+import { ownerFilterOptions, type OwnerFilter } from "@/lib/filters";
+import { FilterToggle } from "@/components/FilterToggle";
+import { ExpenseList } from "@/components/ExpenseList";
 
 const Stat = ({
   label,
@@ -49,13 +52,13 @@ const secondaryBtn =
 export const BudgetDetailPage = () => {
   // const { userId } = useAuth();
   const [confirmOpen, setConfirmOpen] = useState(false);
-
   const { budgetId } = useParams({ from: "/budgets/$budgetId/" });
   const { data, isPending, isError, error } = useBudget(budgetId);
   const navigate = useNavigate();
   const { del } = useBudgetMutations();
   const [isEditing, setIsEditing] = useState(false);
   const [inviteLink, setInviteLink] = useState<string | null>(null);
+  const [expenseFilter, setExpenseFilter] = useState<OwnerFilter>("all");
 
   if (isPending) return <p>Loading...</p>;
   if (isError) return <p>Error: {error.message}</p>;
@@ -100,51 +103,6 @@ export const BudgetDetailPage = () => {
             Add member
           </Button>
 
-          <div className="grid grid-cols-2 gap-3">
-            <Stat
-              big
-              className="col-span-2"
-              label="Total spent"
-              value={formatMoney(data.spentAmount, currency)}
-            />
-            <Stat
-              label="Planned"
-              value={
-                data.plannedAmount != null
-                  ? formatMoney(data.plannedAmount, currency)
-                  : "—"
-              }
-            />
-            <Stat label="Members" value={String(data.members.length)} />
-          </div>
-
-          <>
-            <div className="flex flex-wrap gap-3">
-              <Button
-                type="button"
-                className={secondaryBtn}
-                onClick={() => setIsEditing(true)}
-              >
-                Edit
-              </Button>
-            </div>
-
-            <div className="space-y-2">
-              <Button
-                type="button"
-                variant="destructive"
-                onClick={() => setConfirmOpen(true)}
-              >
-                Delete budget
-              </Button>
-              {del.isError && (
-                <p role="alert" className="text-sm text-sauce">
-                  Error: {del.error.message}
-                </p>
-              )}
-            </div>
-          </>
-
           {inviteLink && (
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
@@ -168,6 +126,66 @@ export const BudgetDetailPage = () => {
               </Button>
             </div>
           )}
+
+          <div className="grid grid-cols-2 gap-3">
+            <Stat
+              big
+              className="col-span-2"
+              label="Total spent"
+              value={formatMoney(data.spentAmount)}
+            />
+            <Stat
+              label="Planned"
+              value={
+                data.plannedAmount != null
+                  ? formatMoney(data.plannedAmount)
+                  : "—"
+              }
+            />
+            <Stat label="Members" value={String(data.members.length)} />
+          </div>
+
+          <>
+            <div className="flex flex-wrap gap-3">
+              <Button
+                type="button"
+                className={secondaryBtn}
+                onClick={() => setIsEditing(true)}
+              >
+                Edit
+              </Button>
+            </div>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold">Expenses</h2>
+              <FilterToggle
+                label="Filter expenses"
+                value={expenseFilter}
+                onChange={setExpenseFilter}
+                options={ownerFilterOptions}
+              />
+              <ExpenseList
+                budgetId={budgetId}
+                currency={currency}
+                filter={expenseFilter}
+              />
+            </section>
+
+            <div className="space-y-2">
+              <Button
+                type="button"
+                variant="destructive"
+                onClick={() => setConfirmOpen(true)}
+              >
+                Delete budget
+              </Button>
+              {del.isError && (
+                <p role="alert" className="text-sm text-sauce">
+                  Error: {del.error.message}
+                </p>
+              )}
+            </div>
+          </>
 
           <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
             <AlertDialogContent>
