@@ -3,7 +3,7 @@ import { Show, SignInButton, UserButton } from "@clerk/react";
 import { Toaster } from "@/components/ui/sonner";
 
 const tab =
-  "flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium text-background/75 transition-colors data-[status=active]:bg-background/12 data-[status=active]:font-bold data-[status=active]:text-mustard";
+  "flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium text-background/75 transition-colors data-[status=active]:bg-background data-[status=active]:font-bold data-[status=active]:text-mustard";
 
 export const AppLayout = () => (
   <div className="min-h-dvh bg-background text-foreground">

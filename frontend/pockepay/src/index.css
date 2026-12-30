@@ -53,7 +53,7 @@
   --color-ketchup: #F72C25;
   --color-mustard: #F9CB40;
   --color-bun: #937B63;
-  --color-sauce: #931F1D;
+  --color-sauce: ##FF8F8A;
   --color-field: #E4F6FB;
   --color-input-field: #eef4de;
 
@@ -61,7 +61,7 @@
   --font-heading: "Raleway Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-:root {
+/* :root {
   --background: #FFF7E0;
 
   --muted: #a0e5f3;
@@ -70,9 +70,7 @@
   --card-foreground: #1D201F;
   --popover: #FFFFFF;
   --popover-foreground: #1D201F;
-  /* --primary: #F9CB40; */
   --primary: #08124b;
-  /* --primary-foreground: #1D201F; */
   --primary-foreground: #FFFBFE;
   --secondary: #fff3c7;
   --secondary-foreground: #1D201F;
@@ -85,6 +83,33 @@
   --input: #937B63;
   --ring: #931F1D;
   --radius: 1.5rem
+} */
+
+:root {
+  --background: #1D201F;
+  --foreground: #FFF7E0;
+
+  --muted: #2F3331;
+  --muted-foreground: #CFC5A8;
+
+  --card: #2A2E2C;
+  --card-foreground: #FFF7E0;
+  --popover: #2A2E2C;
+  --popover-foreground: #FFF7E0;
+
+  --primary: #F9CB40;
+  --primary-foreground: #1D201F;
+  --secondary: #2F3331;
+  --secondary-foreground: #FFF7E0;
+  --accent: #F9CB40;
+  --accent-foreground: #1D201F;
+
+  --destructive: #FF6B64;
+  --destructive-foreground: #1D201F;
+  --border: #3A3F3C;
+  --input: #937B63;
+  --ring: #F9CB40;
+  --radius: 1.5rem;
 }
 
 .dark {

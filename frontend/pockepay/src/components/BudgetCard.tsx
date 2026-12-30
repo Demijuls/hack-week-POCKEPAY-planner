@@ -50,7 +50,7 @@ export const BudgetCard = ({ budget }: { budget: Budget }) => {
               aria-valuemax={100}
               aria-valuenow={pct}
               aria-label="Share of planned amount spent"
-              className="h-2 overflow-hidden rounded-full bg-muted"
+              className="h-2 overflow-hidden rounded-full bg-card-foreground"
             >
               <div
                 className={cn("h-full", over ? "bg-ketchup" : "bg-bun")}
